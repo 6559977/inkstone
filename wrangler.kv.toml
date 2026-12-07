@@ -24,7 +24,7 @@ run_worker_first = [
 
 [[d1_databases]]
 binding = "DB"
-database_name = "inkstone-db"
+database_name = "wiki-db"
 
 [[kv_namespaces]]
 binding = "FILES_KV"
