@@ -35,6 +35,44 @@
   margin-bottom: 0;
 }
 
+.ink-share-page {
+  --share-canvas: #fff;
+  --share-width: 54rem;
+  --share-gutter: clamp(1rem, 4vw, 2rem);
+  background: var(--share-canvas);
+}
+:root[data-theme='dark'] .ink-share-page {
+  --share-canvas: var(--bg-editor);
+}
+.ink-share-bar {
+  background: color-mix(in oklab, var(--share-canvas) 94%, transparent);
+}
+.ink-share-container {
+  width: min(var(--share-width), 100% - 2 * var(--share-gutter));
+  margin-inline: auto;
+}
+.ink-prose.ink-share-prose {
+  max-width: none;
+  padding-block: 0;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.0625rem);
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+.ink-prose.ink-share-prose .table-wrap {
+  margin-block: 1.15em;
+  border-color: var(--border-default);
+}
+.ink-prose.ink-share-prose thead {
+  background: color-mix(in oklab, var(--text-primary) 5%, var(--share-canvas));
+}
+.ink-prose.ink-share-prose :is(th, td) {
+  height: 2.55em;
+  padding: 0.45em 0.8em;
+}
+.ink-prose.ink-share-prose :is(th, td) + :is(th, td) {
+  border-inline-start: 1px solid var(--border-subtle);
+}
+
 
 .ink-prose h1,
 .ink-prose h2,

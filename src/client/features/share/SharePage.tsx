@@ -182,25 +182,25 @@ export function SharePage({ slug }: {
         document.documentElement.dataset.theme = next ? 'dark' : 'light';
     };
     const stats = note ? countText(note.content) : null;
-    return (<div className="h-full overflow-y-auto overscroll-contain bg-[var(--bg-base)]">
-      <header className="sticky top-0 z-10 border-b border-[var(--border-subtle)] bg-[var(--bg-base)]/85 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <div className="mx-auto flex h-12 max-w-[860px] items-center gap-3 px-4 md:px-5">
+    return (<div className="ink-share-page h-full overflow-y-auto overscroll-contain">
+      <header className="ink-share-bar sticky top-0 z-10 border-b border-[var(--border-subtle)] pt-[env(safe-area-inset-top)] backdrop-blur">
+        <div className="ink-share-container flex h-14 items-center gap-2.5">
           <span className="flex items-center gap-1.5 text-[var(--accent)]">
-            <Logo size={15}/>
+            <Logo size={20}/>
           </span>
-          <span className="text-[12.5px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+          <span className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
             {note?.site.name ?? 'Inkstone'}
           </span>
           <span className="flex-1"/>
           <Tooltip label={t("share.switch_theme")} side="left">
-            <button type="button" onClick={toggleTheme} aria-label={t("share.switch_theme")} className="inline-flex size-9 items-center justify-center rounded-[var(--r-md)] text-[var(--text-tertiary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] md:size-7">
+            <button type="button" onClick={toggleTheme} aria-label={t("share.switch_theme")} className="inline-flex size-9 items-center justify-center rounded-[var(--r-md)] border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]">
               {dark ? <Sun size={14}/> : <Moon size={14}/>}
             </button>
           </Tooltip>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[860px] px-4 pb-[calc(64px+env(safe-area-inset-bottom))] md:px-5 md:pb-24">
+      <main className="ink-share-container pb-[calc(48px+env(safe-area-inset-bottom))] md:pb-16">
         {loading && !needPassword ? (<div className="pt-24">
             <LoadingBlock label={t("share.opening")}/>
           </div>) : needPassword ? (<div className="anim-rise mx-auto max-w-[340px] pt-[16vh] text-center">
@@ -220,12 +220,12 @@ export function SharePage({ slug }: {
           </div>) : error ? (<div className="mx-auto max-w-[380px] pt-[18vh] text-center">
             <h1 className="text-[16px] font-semibold text-[var(--text-primary)]">{t("share.content_unavailable")}</h1>
             <p role="alert" className="mt-2 text-[13px] leading-relaxed text-[var(--text-tertiary)]">{error}</p>
-          </div>) : note ? (<article className="mx-auto max-w-[var(--prose-width)] pt-7 text-[length:var(--prose-size)] md:pt-10">
-            <header className="mb-6 md:mb-8">
-              <h1 className="text-[26px] leading-[1.25] font-bold tracking-[-0.03em] text-[var(--text-primary)] md:text-[30px]">
+          </div>) : note ? (<article className="min-w-0 pt-8 md:pt-12">
+            <header className="mb-7 border-b border-[var(--border-subtle)] pb-5 md:mb-8 md:pb-6">
+              <h1 className="wrap-anywhere text-[clamp(1.625rem,3vw,2.125rem)] leading-[1.24] font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
                 {note.title || t("common.untitled_note")}
               </h1>
-              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-[var(--text-quaternary)]">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-[var(--text-secondary)]">
                 <span className="flex items-center gap-1.5">
                   <Avatar src={note.author.avatarUrl} name={note.author.name} size={18}/>
                   {note.author.name}
@@ -241,9 +241,9 @@ export function SharePage({ slug }: {
               </div>
             </header>
 
-            <div ref={hostRef} onClick={onContentClick} onKeyDown={onContentKeyDown} className="ink-prose" dangerouslySetInnerHTML={htmlObj}/>
+            <div ref={hostRef} onClick={onContentClick} onKeyDown={onContentKeyDown} className="ink-prose ink-share-prose" dangerouslySetInnerHTML={htmlObj}/>
 
-            <footer className="mt-16 border-t border-[var(--border-subtle)] pt-6 text-center">
+            <footer className="mt-12 border-t border-[var(--border-subtle)] pt-5">
               <a href="/" className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--text-quaternary)] transition-colors hover:text-[var(--accent)]">
                 <Logo size={12}/>{t("share.shared_via_site", { site: note.site.name })}</a>
             </footer>
