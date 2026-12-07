@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowLeft, KeyRound, Loader2, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, KeyRound, Loader2, LockKeyhole, TriangleAlert, UserRound } from 'lucide-react'
 import { LIMITS } from '@shared/constants'
 import type { TotpLoginChallenge } from '@shared/types'
 import { Logo } from '../../components/primitives'
@@ -88,37 +88,26 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-full flex-col items-center justify-center overflow-y-auto px-4 pt-[calc(32px+env(safe-area-inset-top))] pb-[calc(24px+env(safe-area-inset-bottom))] md:px-6 md:py-10">
-      <Backdrop />
-
-      <div className="anim-rise relative w-full max-w-[380px]">
-        <div className="mb-6 flex flex-col items-center text-center md:mb-8">
-          <div
-            className={cn(
-              'mb-5 flex size-14 items-center justify-center rounded-[18px]',
-              'border border-[var(--border-default)] bg-[var(--bg-surface)]',
-              'text-[var(--accent)] shadow-[var(--shadow-pop)]',
-            )}
-          >
-            <Logo size={27} />
-          </div>
+    <main className="ink-login flex min-h-full items-center justify-center px-4 pt-[calc(32px+env(safe-area-inset-top))] pb-[calc(24px+env(safe-area-inset-bottom))]">
+      <div className="ink-login-card anim-rise w-full max-w-[400px] rounded-[24px] border px-6 py-8 sm:px-9 sm:py-10">
+        <div className="mb-7 flex flex-col items-center text-center">
+          <Logo size={68} className="mb-2"/>
           <h1
-            className="text-[30px] font-semibold tracking-[0.01em] text-[var(--text-primary)]"
-            style={{ fontFamily: 'var(--font-serif)' }}
+            className="ink-wordmark text-[30px] text-[var(--text-primary)]"
           >
             {t("common.product_name")}
           </h1>
-          <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--text-tertiary)]">
-            {challenge
-              ? t('auth.two_step_verification_description')
-              : firstRun
-              ? t("auth.create_the_owner_account_this_step_appears_only_once")
-              : t("auth.between_the_paper_and_ink_the_pen_comes_to_life_an_inkstone_is_used_to_p")}
-          </p>
+          {(challenge || firstRun) && (
+            <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--text-tertiary)]">
+              {challenge
+                ? t('auth.two_step_verification_description')
+                : t('auth.create_the_owner_account_this_step_appears_only_once')}
+            </p>
+          )}
         </div>
 
         <form
-          className="space-y-2.5"
+          className="space-y-3"
           onSubmit={(event) => {
             event.preventDefault()
             void submit()
@@ -152,6 +141,7 @@ export function LoginPage() {
             <>
               <Input
                 aria-label={t("common.username")}
+                leading={<UserRound size={15}/>}
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
                 disabled={busy}
@@ -162,6 +152,7 @@ export function LoginPage() {
               />
               <Input
                 aria-label={t("common.password")}
+                leading={<LockKeyhole size={15}/>}
                 type="password"
                 value={password}
                 maxLength={LIMITS.passwordMaxLength}
@@ -188,10 +179,10 @@ export function LoginPage() {
             type="submit"
             disabled={busy}
             className={cn(
-              'flex h-11 w-full items-center justify-center gap-2.5 rounded-[var(--r-lg)]',
-              'bg-[var(--accent)] text-[13.5px] font-medium text-[var(--accent-contrast)]',
+              'ink-login-submit mt-5 flex h-12 w-full items-center justify-center gap-2.5 rounded-[var(--r-lg)]',
+              'text-sm font-semibold text-white',
               'transition-[transform,opacity,background-color] duration-[var(--dur-fast)] ease-[var(--ease-out)]',
-              'hover:bg-[var(--accent-hover)] active:translate-y-px disabled:opacity-50',
+              'active:translate-y-px disabled:opacity-50',
             )}
           >
             {busy && <Loader2 size={16} className="animate-[ink-spin_.7s_linear_infinite]" />}
@@ -255,42 +246,7 @@ export function LoginPage() {
           </div>
         )}
 
-        <div className="mt-6 space-y-2 text-center md:mt-8">
-          {site?.initialized && !site.registrationOpen && (
-            <p className="text-[11.5px] leading-relaxed text-[var(--text-quaternary)]">
-              {t("auth.this_is_a_private_instance_registration_is_closed_so_only_existing_accou")}
-            </p>
-          )}
-          <p className="text-[11px] tracking-[0.04em] text-[var(--text-quaternary)]">
-            {t("auth.live_split_view_markdown_preview_realtime_multi_device_sync_multiple_web")}
-          </p>
-        </div>
       </div>
-
-      <footer className="pointer-events-none mt-6 text-center text-[11px] tracking-[0.05em] text-[var(--text-quaternary)] md:mt-8">
-        {t("auth.self_hosted_on_cloudflare_workers_your_data_is_yours")}
-      </footer>
-    </div>
-  )
-}
-
-
-function Backdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div
-        className="absolute left-1/2 top-[-22%] size-[720px] -translate-x-1/2 rounded-full opacity-[0.13] blur-[120px]"
-        style={{ background: 'var(--accent)' }}
-      />
-      <div
-        className="absolute inset-0 opacity-[0.5]"
-        style={{
-          backgroundImage:
-            'linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)',
-          backgroundSize: '52px 52px',
-          maskImage: 'radial-gradient(ellipse 80% 55% at 50% 40%, #000 20%, transparent 78%)',
-        }}
-      />
-    </div>
+    </main>
   )
 }

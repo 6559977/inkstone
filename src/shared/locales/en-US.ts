@@ -42,7 +42,7 @@ export const EN_US_MESSAGES = {
     "mobile.menu": "Menu",
     "mobile.back_to_account": "Back to Me",
     "app.boot_label": "Preparing your notebook…",
-    "app.document_title": "Inkstone",
+    "app.document_title": "万象笔记",
     "app.meta_description": "A private, self-hosted Markdown notebook built on Cloudflare.",
     "api.error.bad_request": "The request is invalid",
     "api.error.conflict": "This content was changed elsewhere. Refresh and try again",
@@ -116,7 +116,6 @@ export const EN_US_MESSAGES = {
     "app.reload": "Reload",
     "app.section_unavailable": "This section is temporarily unavailable",
     "auth.already_have_an_account_sign_in": "Already have an account? Sign in",
-    "auth.between_the_paper_and_ink_the_pen_comes_to_life_an_inkstone_is_used_to_p": "Between the paper and ink, the pen comes to life. An inkstone is used to place all thoughts.",
     "auth.confirm_password": "Confirm Password",
     "auth.create_owner_account": "Create owner account",
     "auth.create_the_owner_account_this_step_appears_only_once": "Create the owner account. This step appears only once.",
@@ -125,17 +124,14 @@ export const EN_US_MESSAGES = {
     "auth.enter_a_username_and_password": "Enter a username and password",
     "auth.enter_authenticator_code": "Enter the 6-digit code from your authenticator app",
     "auth.enter_recovery_code": "Enter one of your recovery codes",
-    "auth.live_split_view_markdown_preview_realtime_multi_device_sync_multiple_web": "Live split-view Markdown preview · Realtime multi-device sync · Multiple WebDAV / S3 backups",
     "auth.network_error_try_again": "Network error. Try again",
     "auth.no_account_create_one": "No account? Create one",
     "auth.password_minimum_8_characters": "Password (minimum 8 characters)",
     "auth.recovery_code": "Recovery code",
     "auth.recovery_code_used": "Recovery code used",
     "auth.recovery_codes_remaining": "You have {count} unused recovery code(s) remaining. Replace them in Settings if needed.",
-    "auth.self_hosted_on_cloudflare_workers_your_data_is_yours": "Private notes · Your data stays under your control",
     "auth.sign_in": "Sign in",
     "auth.sign_up": "Sign up",
-    "auth.this_is_a_private_instance_registration_is_closed_so_only_existing_accou": "This is a private instance. Registration is closed, so only existing accounts can sign in.",
     "auth.two_step_verification_description": "Your password was accepted. Enter a second verification code to finish signing in.",
     "auth.use_authenticator_code": "Use authenticator code",
     "auth.use_recovery_code": "Use recovery code",
@@ -262,7 +258,7 @@ export const EN_US_MESSAGES = {
     "common.password": "Password",
     "common.permanently_deleted_value0_notes": "Permanently deleted {value0} notes",
     "common.preview": "Preview",
-    "common.product_name": "Inkstone",
+    "common.product_name": "万象笔记",
     "common.quote": "Quote",
     "common.remove_from_favorites": "Remove from favorites",
     "common.restore": "Restore",
@@ -373,9 +369,9 @@ export const EN_US_MESSAGES = {
     "markdown.failure": "Failure",
     "markdown.front_matter_exceeds_the_64_kib_safety_limit": "Front Matter exceeds the 64 KiB safety limit",
     "markdown.info": "Info",
-    "markdown.inkstone_code_highlighting_failed_showing_plain_text": "[Inkstone] Code highlighting failed; showing plain text:",
-    "markdown.inkstone_diagram_rendering_failed_to_load": "[Inkstone] Diagram rendering failed to load:",
-    "markdown.inkstone_math_rendering_failed_to_load": "[Inkstone] Math rendering failed to load:",
+    "markdown.inkstone_code_highlighting_failed_showing_plain_text": "[万象笔记] Code highlighting failed; showing plain text:",
+    "markdown.inkstone_diagram_rendering_failed_to_load": "[万象笔记] Diagram rendering failed to load:",
+    "markdown.inkstone_math_rendering_failed_to_load": "[万象笔记] Math rendering failed to load:",
     "markdown.invalid_front_matter": "Invalid Front Matter",
     "markdown.invalid_yaml_check_indentation_quotes_and_duplicate_keys": "Invalid YAML; check indentation, quotes, and duplicate keys",
     "markdown.mark_complete": "Mark complete",
@@ -511,16 +507,16 @@ export const EN_US_MESSAGES = {
     "preview.untitled": "(untitled)",
     "pwa.app_installation": "Installed app",
     "pwa.install": "Install",
-    "pwa.install_description": "Open Inkstone in its own window and keep the app shell available offline.",
-    "pwa.install_inkstone": "Install Inkstone",
+    "pwa.install_description": "Open 万象笔记 in its own window and keep the app shell available offline.",
+    "pwa.install_inkstone": "Install 万象笔记",
     "pwa.installed": "Installed",
     "pwa.offline_ready": "All offline resources are ready",
-    "pwa.offline_ready_description": "Every Inkstone feature can now open on this device without a network connection.",
+    "pwa.offline_ready_description": "Every 万象笔记 feature can now open on this device without a network connection.",
     "pwa.complete_offline_access": "Complete offline access",
-    "pwa.complete_offline_preparing_description": "Inkstone stays responsive while the remaining features download quietly in the background.",
+    "pwa.complete_offline_preparing_description": "万象笔记 stays responsive while the remaining features download quietly in the background.",
     "pwa.complete_offline_ready": "All features ready",
     "pwa.complete_offline_ready_description": "Features you have not opened yet are also available offline.",
-    "pwa.complete_offline_retry_description": "Downloaded resources are kept. Inkstone will continue automatically when the connection returns.",
+    "pwa.complete_offline_retry_description": "Downloaded resources are kept. 万象笔记 will continue automatically when the connection returns.",
     "pwa.preparing_progress": "Preparing {completed}/{total}",
     "pwa.waiting_for_network": "Waiting to continue",
     "pwa.refresh_now": "Refresh now",
@@ -544,9 +540,9 @@ export const EN_US_MESSAGES = {
     "settings.remind_me_next_time": "Remind me next time",
     "settings.up_to_date": "This installation is up to date.",
     "settings.update_check_unavailable": "Temporarily unavailable",
-    "settings.update_dialog_description": "Inkstone {version} is available. Open the official repository and manually sync your Fork.",
+    "settings.update_dialog_description": "万象笔记 {version} is available. Open the official repository and manually sync your Fork.",
     "settings.update_dialog_title": "A new version is available",
-    "settings.update_manual_fork_hint": "Inkstone never changes or deploys your Fork automatically. Review the official repository, then sync it manually.",
+    "settings.update_manual_fork_hint": "万象笔记 never changes or deploys your Fork automatically. Review the official repository, then sync it manually.",
     "settings.accent_color": "Accent color",
     "settings.background_color": "Background",
     "settings.background_paper": "Warm paper",
@@ -590,7 +586,7 @@ export const EN_US_MESSAGES = {
     "settings.backup_failed": "Backup failed",
     "settings.backup_file_checksum_failed": "Backup file checksum failed: {value0}",
     "settings.backup_file_size_mismatch": "Backup file size does not match: {value0}",
-    "settings.backup_manifest_not_found": "No Inkstone Markdown backup manifest was found. Select the complete extracted backup folder containing manifest.json, COMPLETE, and notes.",
+    "settings.backup_manifest_not_found": "No 万象笔记 Markdown backup manifest was found. Select the complete extracted backup folder containing manifest.json, COMPLETE, and notes.",
     "settings.backup_manifest_invalid": "The completed snapshot has an invalid or unsupported manifest: {value0}",
     "settings.backup_missing_file": "The complete backup is missing a file: {value0}",
     "settings.backup_no_complete_snapshot": "This folder has no complete snapshot with a valid COMPLETE marker.",
@@ -695,7 +691,7 @@ export const EN_US_MESSAGES = {
     "settings.import_file": "Import file",
     "settings.includes_every_note_folder_tag_and_attachment_for_a_complete_restore_plu": "Downloads the same complete ZIP used by automatic backup. Extract very large backups and select the folder for bounded restore batches.",
     "settings.indent_width": "Indent width",
-    "settings.inkstone_import_reminder": "[Inkstone] Import reminder:",
+    "settings.inkstone_import_reminder": "[万象笔记] Import reminder:",
     "settings.interface_density": "Interface density",
     "settings.interface_language": "Interface language",
     "settings.joined": "Joined",
@@ -757,7 +753,7 @@ export const EN_US_MESSAGES = {
     "settings.mcp_copied": "Copied",
     "settings.mcp_copy": "Copy",
     "settings.mcp_disabled": "Disabled",
-    "settings.mcp_demo_desc": "This page mirrors a configured Inkstone server so you can inspect every MCP option. The endpoint, credentials, clients, and index statistics are examples; all MCP actions are disabled in the demo.",
+    "settings.mcp_demo_desc": "This page mirrors a configured 万象笔记 server so you can inspect every MCP option. The endpoint, credentials, clients, and index statistics are examples; all MCP actions are disabled in the demo.",
     "settings.mcp_demo_title": "Display-only MCP preview",
     "settings.mcp_enable": "Enable MCP",
     "settings.mcp_enable_desc": "Controls the remote MCP service for every account. Existing grants stop working while it is disabled.",
@@ -846,8 +842,8 @@ export const EN_US_MESSAGES = {
     "settings.registration_open": "Registration open",
     "settings.registration_status": "Registration status",
     "settings.region": "Region",
-    "settings.restore_backup_folder": "Restore Inkstone backup folder",
-    "settings.restore_backup_folder_description": "Select a folder extracted from the new ZIP, or a legacy backup root containing attachments and snapshots. Inkstone verifies COMPLETE and restores it in bounded batches.",
+    "settings.restore_backup_folder": "Restore 万象笔记 backup folder",
+    "settings.restore_backup_folder_description": "Select a folder extracted from the new ZIP, or a legacy backup root containing attachments and snapshots. 万象笔记 verifies COMPLETE and restores it in bounded batches.",
     "settings.reloaded_all_data": "Up to date",
     "settings.render_and_using_katex": "Display inline and block math",
     "settings.render_mermaid_code_blocks_into_flowcharts": "Display Mermaid code blocks as diagrams",
@@ -873,6 +869,13 @@ export const EN_US_MESSAGES = {
     "settings.show_line_numbers": "Show line numbers",
     "settings.show_outline_by_default": "Show outline by default",
     "settings.show_toolbar": "Show toolbar",
+    "settings.login_background": "Sign-in background",
+    "settings.login_background_hint": "Anyone who opens the sign-in page can see this image. Use JPG, PNG, or WebP up to 5 MB.",
+    "settings.upload_login_background": "Upload background",
+    "settings.restore_login_background": "Restore seaside background",
+    "settings.login_background_saved": "Sign-in background updated.",
+    "settings.login_background_too_large": "The image must be 5 MB or smaller.",
+    "settings.login_background_failed": "Could not update the background. Check the image format and size, then try again.",
     "settings.paragraph_indent": "Indent the first line by two characters",
     "settings.sign_in_security": "Sign-in security",
     "settings.sign_up": "Sign up",
@@ -882,7 +885,7 @@ export const EN_US_MESSAGES = {
     "settings.store_backups_in_this_directory_or_leave_blank_to_use_the_root_directory": "Store backups in this directory, or leave blank to use the root directory",
     "settings.structured_note_data_without_attachment_binaries_download_zip_for_a_comp": "Structured note data without attachment binaries. Download ZIP for a complete backup",
     "settings.subdirectory": "subdirectory",
-    "settings.supports_md_txt_zip_and_inkstone_json_exports_for_matching_ids_the_newer": "Supports .md, .txt, .zip, and Inkstone .json exports. For matching IDs, the newer note wins.",
+    "settings.supports_md_txt_zip_and_inkstone_json_exports_for_matching_ids_the_newer": "Supports .md, .txt, .zip, and 万象笔记 .json exports. For matching IDs, the newer note wins.",
     "settings.sync": "Sync",
     "settings.sync_now": "Sync now",
     "settings.system": "System",
@@ -923,7 +926,7 @@ export const EN_US_MESSAGES = {
     "settings.totp_recovery_codes_copied": "Recovery codes copied",
     "settings.totp_recovery_codes_once": "Each code works once. Store them somewhere private; they will not be shown again.",
     "settings.totp_recovery_codes_replaced": "Recovery codes replaced",
-    "settings.totp_recovery_file_title": "Inkstone two-step verification recovery codes",
+    "settings.totp_recovery_file_title": "万象笔记 two-step verification recovery codes",
     "settings.totp_recovery_file_warning": "Keep these codes private. Each code can be used once to sign in or disable two-step verification.",
     "settings.totp_regenerate_description": "Replacing these codes immediately invalidates every previous recovery code. Confirm with your password and authenticator.",
     "settings.totp_save_recovery_codes": "Save these recovery codes now",
@@ -1176,13 +1179,13 @@ export const EN_US_MESSAGES = {
     "workspace.value0_unchanged_lines_hidden": "… {value0} unchanged lines hidden …",
     "workspace.will_appear_here": "will appear here.",
     "seed.welcome_note": `---
-title: Welcome to Inkstone
+title: Welcome to 万象笔记
 tags: [getting-started, Inkstone]
 aliases:
   - User guide
 ---
 
-# Welcome to Inkstone
+# Welcome to 万象笔记
 
 > [!TIP] Five things to know first
 > - This is your private Markdown notebook; note bodies always remain plain text.
@@ -1203,7 +1206,7 @@ Organize notes on the left. Choose live preview to edit content in place, split 
 - [ ] Click the title above this note and give it a name different from the body
 - [ ] Create a subfolder, then drag it into another folder or sibling position
 - [ ] Alt-click another note, or choose **Open to side**, to work with two notes at once
-- [ ] Install Inkstone as an offline-capable PWA under **Settings → About**
+- [ ] Install 万象笔记 as an offline-capable PWA under **Settings → About**
 - [ ] Open **Settings → MCP** to review private AI connections and permissions
 - [ ] Add a backup target under **Settings → Backup**
 - [ ] Create a password-protected share for a note
@@ -1257,10 +1260,10 @@ Under **Settings → MCP**, the owner can enable the remote MCP service and each
 - Full MCP clients such as Codex and Claude Code authorize through OAuth 2.1 with PKCE. You can revoke one client or every grant at any time.
 - Scripts and minimal clients without OAuth can use an \`ink_...\` API key. A key is shown once, stored only as a hash, and can be revoked at any time.
 - MCP can search, read bounded ranges, inspect outlines/folders/tags/links, and—with explicit permission—safely create, edit, organize, trash, or restore notes. Permanent purge is never exposed.
-- With Workers AI configured, Inkstone builds a per-account semantic index and combines semantic and keyword results. The index can be rebuilt or cleared, and content changes are indexed in the background.
+- With Workers AI configured, 万象笔记 builds a per-account semantic index and combines semantic and keyword results. The index can be rebuilt or cleared, and content changes are indexed in the background.
 
 > [!WARNING] Check an external AI client's privacy policy before connecting
-> Inkstone isolates accounts and enforces permissions, but content an authorized client actually reads is then processed by that client.
+> 万象笔记 isolates accounts and enforces permissions, but content an authorized client actually reads is then processed by that client.
 
 ## Markdown quick reference
 
@@ -1283,11 +1286,11 @@ Under each example title, the **rendered result** is on the left and the **copya
 ~~~~
 
 ~~~~md-example title="Image"
-![Inkstone project logo](/inkstone-logo.svg "Inkstone project logo")
+![万象笔记 project logo](/pwa-512x512.png "万象笔记 project logo")
 ~~~~
 
 ~~~~md-example title="Wiki links"
-[[My first note|Open or create a note]] · [[Welcome to Inkstone#Markdown quick reference|Jump to this section]]
+[[My first note|Open or create a note]] · [[Welcome to 万象笔记#Markdown quick reference|Jump to this section]]
 ~~~~
 
 ~~~~md-example title="Block ID and reference"
@@ -1357,7 +1360,7 @@ This is the second tab panel.
 
 ~~~~md-example title="Code block with a title, line numbers, and highlighting"
 \`\`\`ts title="hello.ts" line-numbers {2}
-const name = 'Inkstone'
+const name = '万象笔记'
 console.log(\`Hello, \${name}!\`)
 \`\`\`
 ~~~~
@@ -1375,7 +1378,7 @@ Add several WebDAV/S3 destinations and a schedule under **Settings → Backup**.
 
 ## You are ready
 
-Press \`Ctrl + ,\` to change the interface language, theme, typography, editor, sync, or backup settings. You now know everything needed to use Inkstone. Keep this note as a reference or delete it and start writing. #getting-started
+Press \`Ctrl + ,\` to change the interface language, theme, typography, editor, sync, or backup settings. You now know everything needed to use 万象笔记. Keep this note as a reference or delete it and start writing. #getting-started
 `,
 } as const;
 export type MessageKey = keyof typeof EN_US_MESSAGES;

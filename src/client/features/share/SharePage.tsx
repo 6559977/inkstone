@@ -188,8 +188,8 @@ export function SharePage({ slug }: {
           <span className="flex items-center gap-1.5 text-[var(--accent)]">
             <Logo size={20}/>
           </span>
-          <span className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
-            {note?.site.name ?? 'Inkstone'}
+          <span className="ink-wordmark text-[15px] text-[var(--text-primary)]">
+            {note?.site.name ?? t('common.product_name')}
           </span>
           <span className="flex-1"/>
           <Tooltip label={t("share.switch_theme")} side="left">
@@ -243,7 +243,7 @@ export function SharePage({ slug }: {
 
             <div ref={hostRef} onClick={onContentClick} onKeyDown={onContentKeyDown} className="ink-prose ink-share-prose" dangerouslySetInnerHTML={htmlObj}/>
 
-            <footer className="mt-12 border-t border-[var(--border-subtle)] pt-5">
+            <footer className="mt-12 border-t border-[var(--border-subtle)] pt-5 text-center">
               <a href="/" className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--text-quaternary)] transition-colors hover:text-[var(--accent)]">
                 <Logo size={12}/>{t("share.shared_via_site", { site: note.site.name })}</a>
             </footer>

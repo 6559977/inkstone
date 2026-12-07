@@ -3,6 +3,46 @@
 @import './editor.css';
 @import './prose.css';
 
+.ink-wordmark {
+  font-family: 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+.ink-login {
+  --accent: #3459dd;
+  --accent-ring: color-mix(in oklab, var(--accent) 24%, transparent);
+  --login-image-tint: rgb(224 237 255 / 16%);
+  --login-fallback: radial-gradient(ellipse at 50% 20%, #edf2ff, #f8faff 70%);
+  background: linear-gradient(var(--login-image-tint), var(--login-image-tint)),
+    url('/api/login-background') center / cover no-repeat,
+    var(--login-fallback);
+}
+.ink-login-card {
+  background: #fff;
+  border-color: #dbe3f2;
+  box-shadow: 0 16px 48px -24px rgb(41 66 130 / 32%);
+}
+.ink-login input {
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: #f7f9fd;
+  font-size: 1rem;
+}
+.ink-login-submit { background: #3459dd; }
+.ink-login-submit:hover:enabled { background: #294ac7; }
+:root[data-theme='dark'] .ink-login {
+  --accent: #93acff;
+  --login-image-tint: rgb(14 24 46 / 46%);
+  --login-fallback: radial-gradient(ellipse at 50% 20%, #1c2742, #151923 70%);
+}
+:root[data-theme='dark'] .ink-login-card {
+  background: #202738;
+  border-color: #37435e;
+}
+:root[data-theme='dark'] .ink-login input { background: #1a2131; }
+
 
 @theme inline {
   --color-sunken: var(--bg-sunken);

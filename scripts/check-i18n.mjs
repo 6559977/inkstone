@@ -6,6 +6,8 @@ const localeRoot = path.resolve('src/shared/locales');
 const failures = [];
 const usedKeys = new Set();
 const forbiddenCjk = /[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u;
+const productName = '\u4e07\u8c61\u7b14\u8bb0';
+const productNameFiles = new Set(['src/shared/locales/en-US.ts', 'index.html', 'wrangler.toml', 'public/manifest.webmanifest'].map((file) => path.resolve(file)));
 const visibleAttributes = new Set(['alt', 'aria-label', 'description', 'hint', 'label', 'placeholder', 'title']);
 const allowedHanFragments = new Map([
     [path.resolve('README.md'), ['<a href="./README_ZH.md">\u4e2d\u6587</a>']],
@@ -62,7 +64,7 @@ for (const key of chinese.keys()) {
         failures.push(`missing en-US message: ${key}`);
 }
 for (const [key, value] of english) {
-    if (forbiddenCjk.test(value))
+    if (forbiddenCjk.test(value.replaceAll(productName, '')))
         failures.push(`untranslated en-US message: ${key}`);
     if (placeholders(value) !== placeholders(chinese.get(key) ?? ''))
         failures.push(`placeholder mismatch: ${key}`);
@@ -153,7 +155,8 @@ function isTextSource(file) {
     return /\.(?:css|html|js|jsx|json|md|mjs|svg|toml|ts|tsx)$/.test(file);
 }
 function rejectHan(file) {
-    const source = fs.readFileSync(file, 'utf8');
+    const raw = fs.readFileSync(file, 'utf8');
+    const source = productNameFiles.has(file) ? raw.replaceAll(productName, ' '.repeat(productName.length)) : raw;
     const checked = (allowedHanFragments.get(file) ?? []).reduce((text, fragment) => text.replace(fragment, ' '.repeat(fragment.length)), source);
     const match = forbiddenCjk.exec(checked);
     if (!match)

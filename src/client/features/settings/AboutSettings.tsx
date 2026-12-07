@@ -8,6 +8,7 @@ import { confirm } from '../../components/overlay';
 import { useSession } from '../../store/session';
 import { usePwa } from '../../store/pwa';
 import { useUpdate } from '../../store/update';
+import { LoginBackgroundSetting } from './LoginBackgroundSetting';
 import { t } from "../../lib/i18n";
 export function AboutSettings() {
     const user = useSession((s) => s.user);
@@ -83,6 +84,8 @@ export function AboutSettings() {
         </div>
       </section>
 
+      {user?.role === 'owner' && <LoginBackgroundSetting/>}
+
       {user?.role === 'owner' && (<section>
         <h3 className="mb-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--text-quaternary)]">{t("settings.deployment_updates")}</h3>
         <SettingRow title={t("settings.current_version")}>
@@ -142,7 +145,7 @@ export function AboutSettings() {
             <Logo size={20}/>
           </span>
           <div>
-            <div className="text-[13px] font-semibold">{t("common.product_name")}</div>
+            <div className="ink-wordmark text-[13px]">{t("common.product_name")}</div>
             <div className="text-[11.5px] text-[var(--text-quaternary)]">{t("settings.version")} {site?.version ?? '—'}</div>
           </div>
         </div>

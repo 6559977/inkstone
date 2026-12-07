@@ -2,6 +2,8 @@ import type { AccentName, UserSettings, ViewKind } from './types'
 import { version as packageVersion } from '../../package.json'
 
 export const APP_VERSION = packageVersion
+export const LOGIN_BACKGROUND_MAX_BYTES = 5 * 1024 * 1024
+export const APP_DISPLAY_NAME = '\u4e07\u8c61\u7b14\u8bb0'
 export const GITHUB_REPOSITORY_URL = 'https://github.com/shuaiplus/inkstone'
 export const GITHUB_PACKAGE_URL =
   'https://raw.githubusercontent.com/shuaiplus/inkstone/refs/heads/main/package.json'

@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { APP_VERSION, LIMITS, mergeSettingsPatch } from '@shared/constants'
+import { APP_DISPLAY_NAME, APP_VERSION, LIMITS, mergeSettingsPatch } from '@shared/constants'
 import { duplicateNoteTitle, utf8ByteLength } from '@shared/text-utils'
 import { organizerColorOrNull } from '@shared/organizer-colors'
 import {
@@ -855,7 +855,7 @@ export function createDemoBackend(): DemoBackend {
       updatedAt: note.updatedAt,
       createdAt: note.createdAt,
       author: { name: state.user.name, avatarUrl: state.user.avatarUrl },
-      site: { name: 'Inkstone Demo' },
+      site: { name: APP_DISPLAY_NAME },
       share: { slug: share.info.slug },
     }
     return c.json(response)
@@ -1091,7 +1091,7 @@ function demoMcpSettings(now = Date.now()): McpSettingsInfo {
 
 function siteInfo(state: DemoState) {
   return {
-    name: 'Inkstone Demo',
+    name: APP_DISPLAY_NAME,
     initialized: true,
     registrationOpen: state.registrationOpen,
     r2Enabled: false,

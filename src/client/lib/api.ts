@@ -436,6 +436,12 @@ export const api = {
   },
 
   settings: {
+    uploadLoginBackground: (image: File) => {
+      const formData = new FormData()
+      formData.set('image', image)
+      return request<{ ok: true }>('/api/login-background', { method: 'PUT', formData, timeoutMs: 60_000 })
+    },
+    resetLoginBackground: () => request<{ ok: true }>('/api/login-background', { method: 'DELETE' }),
     get: () => request<UserSettings>('/api/settings'),
     save: (body: Partial<UserSettings>) =>
       request<UserSettings>('/api/settings', { method: 'PUT', body }).then((settings) => {

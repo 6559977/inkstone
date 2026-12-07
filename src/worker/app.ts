@@ -11,6 +11,7 @@ import { searchRoutes } from './routes/search'
 import { syncRoutes } from './routes/sync'
 import { filesRoutes } from './routes/files'
 import { avatarRoutes } from './routes/avatars'
+import { loginBackgroundRoutes } from './routes/login-background'
 import { backupRoutes } from './routes/backup'
 import { settingsRoutes } from './routes/settings'
 import { shareManageRoutes, sharePageRoutes, shareRoutes } from './routes/share'
@@ -93,6 +94,7 @@ export function createApp() {
   app.route('/api/sync', syncRoutes)
   app.route('/api/files', filesRoutes)
   app.route('/api/avatars', avatarRoutes)
+  app.route('/api/login-background', loginBackgroundRoutes)
   app.route('/api/backup', backupRoutes)
   app.route('/api/settings', settingsRoutes)
   app.route('/api/update', updateRoutes)
