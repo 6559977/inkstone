@@ -45,7 +45,7 @@
   --share-canvas: var(--bg-editor);
 }
 .ink-share-bar {
-  background: color-mix(in oklab, var(--bg-sunken) 82%, var(--share-canvas));
+  background: var(--share-canvas);
 }
 .ink-share-container {
   width: min(var(--share-width), 100% - 2 * var(--share-gutter));
