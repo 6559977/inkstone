@@ -80,7 +80,7 @@ export async function discardStoredAvatar(env: Env, avatar: StoredAvatarObject):
       .bind(attachmentCleanupTarget(avatar.storage, avatar.key), avatar.userId, Date.now())
       .run()
       .catch(() => {})
-    console.warn('[inkstone] Avatar cleanup will retry later:', error)
+    console.warn('[wiki] Avatar cleanup will retry later:', error)
   }
 }
 

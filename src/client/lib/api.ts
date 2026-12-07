@@ -221,26 +221,26 @@ async function saveDownload(format: 'json' | 'zip'): Promise<void> {
       let handle: FileSystemFileHandle
       try {
         handle = await picker.call(window, {
-          suggestedName: `inkstone-backup-${new Date().toISOString().replace(/[-:TZ]/g, '').slice(0, 15)}.zip`,
+          suggestedName: `wiki-backup-${new Date().toISOString().replace(/[-:TZ]/g, '').slice(0, 15)}.zip`,
           types: [{ description: 'ZIP archive', accept: { 'application/zip': ['.zip'] } }],
         })
       } catch (error) {
         if ((error as Error)?.name === 'AbortError') return
         throw error
       }
-      const { response } = await fetchDownload('/api/export?format=zip', 'inkstone-backup.zip')
+      const { response } = await fetchDownload('/api/export?format=zip', 'wiki-backup.zip')
       if (!response.body) throw new ApiError(0, 'unknown', t('api.no_network_connection'))
       const writable = await handle.createWritable()
       await response.body.pipeTo(writable)
       return
     }
 
-    const { response, filename } = await fetchDownload('/api/export?format=zip', 'inkstone-backup.zip')
+    const { response, filename } = await fetchDownload('/api/export?format=zip', 'wiki-backup.zip')
     await saveResponseDownload(response, filename)
     return
   }
 
-  const { response, filename } = await fetchDownload('/api/export?format=json', 'inkstone-export.json')
+  const { response, filename } = await fetchDownload('/api/export?format=json', 'wiki-export.json')
   await saveResponseDownload(response, filename)
 }
 

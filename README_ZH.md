@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/inkstone-logo.svg" width="112" height="112" alt="Wiki 项目 Logo" />
+  <img src="./public/wiki-logo.svg" width="112" height="112" alt="Wiki 项目 Logo" />
 </p>
 
 <h1 align="center">Wiki</h1>

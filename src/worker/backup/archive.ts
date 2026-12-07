@@ -9,7 +9,7 @@ export interface BackupArchive {
 }
 
 export function backupArchiveFilename(snapshot: Pick<Snapshot, 'stamp'>): string {
-  return `inkstone-backup-${snapshot.stamp}.zip`
+  return `wiki-backup-${snapshot.stamp}.zip`
 }
 
 export function backupArchivePath(snapshot: Pick<Snapshot, 'stamp'>): string {

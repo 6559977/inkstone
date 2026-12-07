@@ -264,7 +264,7 @@ export async function webdavTest(
         if (cleanupError) {
           if (readWriteSucceeded) throw cleanupError
           if (primaryFailure) primaryFailure.message += `. ${cleanupError.message}`
-          console.warn('[inkstone] WebDAV test file cleanup failed:', cleanupError.message)
+          console.warn('[wiki] WebDAV test file cleanup failed:', cleanupError.message)
         }
       }
     }

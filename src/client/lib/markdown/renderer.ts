@@ -1,4 +1,4 @@
-/** Builds the sanitized Markdown rendering pipeline and its Inkstone-specific syntax extensions. */
+/** Builds the sanitized Markdown rendering pipeline and its Wiki-specific syntax extensions. */
 import MarkdownIt from 'markdown-it';
 import type Token from 'markdown-it/lib/token.mjs';
 import taskLists from 'markdown-it-task-lists';

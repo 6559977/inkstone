@@ -222,7 +222,7 @@ export async function createMcpFolder(
   },
 ) {
   const id = input.folderId ?? newId()
-  if (!isValidId(id)) throw ApiError.badRequest('folder_id must be a valid Inkstone id')
+  if (!isValidId(id)) throw ApiError.badRequest('folder_id must be a valid Wiki id')
   const request = { ...input, folderId: id }
   return runIdempotent({
     db: context.env.DB,
@@ -269,7 +269,7 @@ export async function createMcpTag(
   input: { operationId: string; tagId?: string; name: string; color?: string | null },
 ) {
   const id = input.tagId ?? newId()
-  if (!isValidId(id)) throw ApiError.badRequest('tag_id must be a valid Inkstone id')
+  if (!isValidId(id)) throw ApiError.badRequest('tag_id must be a valid Wiki id')
   return runIdempotent({
     db: context.env.DB,
     userId: context.userId,
@@ -832,7 +832,7 @@ export async function uploadMcpAttachment(
   },
 ) {
   const id = input.attachmentId ?? newId()
-  if (!isValidId(id)) throw ApiError.badRequest('attachment_id must be a valid Inkstone id')
+  if (!isValidId(id)) throw ApiError.badRequest('attachment_id must be a valid Wiki id')
   if (input.noteId) await requireOwnedNote(context.env.DB, context.userId, input.noteId)
   let bytes: Uint8Array
   try {

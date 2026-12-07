@@ -90,7 +90,7 @@ export async function searchMcpNotes(
       })
     } catch (error) {
       // AI unavailable, rate-limited, or malformed response: degrade to lexical.
-      console.warn('[inkstone] Semantic search unavailable; using lexical:', error instanceof Error ? error.message : error)
+      console.warn('[wiki] Semantic search unavailable; using lexical:', error instanceof Error ? error.message : error)
       semanticHits = null
     }
   }

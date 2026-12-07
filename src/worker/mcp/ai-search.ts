@@ -240,7 +240,7 @@ async function drainUserQueue(env: Env, userId: string, max: number): Promise<nu
       await processQueueItem(env, userId, item)
       done++
     } catch (error) {
-      console.warn('[inkstone] AI index drain paused:', error instanceof Error ? error.message : error)
+      console.warn('[wiki] AI index drain paused:', error instanceof Error ? error.message : error)
       break
     }
   }

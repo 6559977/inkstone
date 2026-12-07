@@ -6,29 +6,29 @@ import { initializeDatabase } from '../db/schema'
 import type { Env } from '../env'
 import { consumeAttemptBudget, ThrottleError } from '../lib/throttle'
 import { verifyMcpApiKey } from './api-keys'
-import { createInkstoneMcpServer, type McpAuthProps } from './server'
+import { createWikiMcpServer, type McpAuthProps } from './server'
 import { isMcpEnabled, MCP_SUPPORTED_SCOPES } from './settings'
 
 const app = createApp()
 
-export class InkstoneMcpApi extends WorkerEntrypoint<Env, McpAuthProps> {
+export class WikiMcpApi extends WorkerEntrypoint<Env, McpAuthProps> {
   async fetch(request: Request): Promise<Response> {
     const database = await initializeDatabase(this.env)
     if (!await isMcpEnabled(this.env.DB)) {
-      return Response.json({ error: 'MCP is disabled in Inkstone settings' }, { status: 403 })
+      return Response.json({ error: 'MCP is disabled in Wiki settings' }, { status: 403 })
     }
     const auth = this.ctx.props
     if (!isAuthProps(auth)) return Response.json({ error: 'Invalid OAuth grant' }, { status: 401 })
     const user = await this.env.DB.prepare(`SELECT role FROM users WHERE id = ?1`)
       .bind(auth.userId)
       .first<{ role: string }>()
-    if (!user) return Response.json({ error: 'Inkstone account no longer exists' }, { status: 401 })
+    if (!user) return Response.json({ error: 'Wiki account no longer exists' }, { status: 401 })
 
     const requestUrl = new URL(request.url)
     const origin = canonicalOrigin(request, this.env.PUBLIC_URL)
     const canonicalHost = new URL(origin).hostname
     const handler = createMcpHandler(
-      () => createInkstoneMcpServer({
+      () => createWikiMcpServer({
         env: this.env,
         auth: { ...auth, role: user.role === 'owner' ? 'owner' : 'member' },
         origin,
@@ -72,7 +72,7 @@ function providerForOrigin(origin: string, env: Env): OAuthProvider<Env> {
   const mcpResource = `${origin}/mcp`
   return new OAuthProvider<Env>({
     apiRoute: '/mcp',
-    apiHandler: InkstoneMcpApi,
+    apiHandler: WikiMcpApi,
     defaultHandler: {
       fetch(request, bindings, ctx) {
         return app.fetch(request, bindings, ctx)
@@ -87,7 +87,7 @@ function providerForOrigin(origin: string, env: Env): OAuthProvider<Env> {
       ...(origin.startsWith('https:') ? { authorization_servers: [origin] } : {}),
       scopes_supported: [...MCP_SUPPORTED_SCOPES],
       bearer_methods_supported: ['header'],
-      resource_name: 'Inkstone private knowledge base',
+      resource_name: 'Wiki private knowledge base',
     },
     clientIdMetadataDocumentEnabled: true,
     allowImplicitFlow: false,
@@ -135,7 +135,7 @@ function providerForOrigin(origin: string, env: Env): OAuthProvider<Env> {
     },
     onError(error) {
       if (error.internal) {
-        console.warn('[inkstone] OAuth error:', error.internal.category, error.internal.reason)
+        console.warn('[wiki] OAuth error:', error.internal.category, error.internal.reason)
       }
     },
   })

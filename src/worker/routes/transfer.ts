@@ -99,7 +99,7 @@ transferRoutes.get('/export', async (c) => {
     void release.renew().then((ok) => {
       if (!ok) abort.abort(new Error('The export lease was lost'))
     }).catch((error) => {
-      console.warn('[inkstone] Export lease renewal failed:', error)
+      console.warn('[wiki] Export lease renewal failed:', error)
       abort.abort(error)
     })
   }, EXPORT_LEASE_RENEW_MS)
@@ -117,7 +117,7 @@ transferRoutes.get('/export', async (c) => {
       return new Response(bundle as BodyInit, {
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
-          'Content-Disposition': `attachment; filename="inkstone-export-${formatStamp(new Date())}.json"`,
+          'Content-Disposition': `attachment; filename="wiki-export-${formatStamp(new Date())}.json"`,
           'Cache-Control': 'private, no-store',
         },
       })
@@ -127,7 +127,7 @@ transferRoutes.get('/export', async (c) => {
     const archive = createBackupArchive(snapshot)
     const fixed = new FixedLengthStream(archive.byteLength)
     const completed = archive.stream.pipeTo(fixed.writable, { signal: abort.signal }).catch((error) => {
-      console.error('[inkstone] Streaming ZIP export failed:', error)
+      console.error('[wiki] Streaming ZIP export failed:', error)
     }).finally(finish)
     const response = new Response(fixed.readable as BodyInit, {
       headers: {
@@ -228,11 +228,11 @@ transferRoutes.post('/import', async (c) => {
           include: isBackupControlPath,
         })
         strictBackup = controls.some((entry) =>
-          isMarkdownBackupControlPath(entry.path) || isInkstoneBackupManifest(entry),
+          isMarkdownBackupControlPath(entry.path) || isWikiBackupManifest(entry),
         )
         const backup = await selectCompleteZipBackup(controls)
         if (strictBackup && !backup) {
-          throw new Error('The Inkstone backup ZIP is missing a valid manifest or COMPLETE marker')
+          throw new Error('The Wiki backup ZIP is missing a valid manifest or COMPLETE marker')
         }
         if (backup) {
           if (backup.warning) addWarning(result, backup.warning)
@@ -370,7 +370,7 @@ function parsePostedBackupManifest(value: string | File | null): MarkdownBackupM
     throw ApiError.badRequest('The backup manifest is not valid JSON')
   }
   const manifest = parseMarkdownBackupManifest(parsed)
-  if (!manifest) throw ApiError.badRequest('This is not a valid Inkstone Markdown backup manifest')
+  if (!manifest) throw ApiError.badRequest('This is not a valid Wiki Markdown backup manifest')
   return manifest
 }
 
@@ -669,7 +669,7 @@ async function importBundle(
     bundle.version !== 1 ||
     !Array.isArray(bundle.notes)
   ) {
-    throw new Error('This is not a valid Inkstone export')
+    throw new Error('This is not a valid Wiki export')
   }
   if (bundle.notes.length > LIMITS.importArchiveEntriesMax * 4) {
     throw new Error(`A single import supports at most ${LIMITS.importArchiveEntriesMax * 4} notes`)
@@ -1025,7 +1025,7 @@ async function prepareBundleAttachments(
       env,
       created.map((entry) => entry.persisted),
     ).catch((rollbackError) => {
-      console.warn('[inkstone] Attachment import rollback was incomplete; the cleanup queue will continue:', rollbackError)
+      console.warn('[wiki] Attachment import rollback was incomplete; the cleanup queue will continue:', rollbackError)
     })
     throw error
   }
@@ -1692,7 +1692,7 @@ function isMarkdownBackupControlPath(path: string): boolean {
   return /(?:^|\/)snapshots\/\d{8}-\d{6}-\d{3}\/(?:manifest\.json|complete|readme\.txt)$/i.test(path)
 }
 
-function isInkstoneBackupManifest(entry: UnzippedEntry): boolean {
+function isWikiBackupManifest(entry: UnzippedEntry): boolean {
   if (!/(?:^|\/)manifest\.json$/i.test(entry.path)) return false
   try {
     const raw = JSON.parse(new TextDecoder().decode(entry.data)) as unknown
@@ -1730,11 +1730,11 @@ async function selectCompleteZipBackup(entries: readonly UnzippedEntry[]): Promi
       if (siblingComplete) throw new Error(`The completed backup has an invalid manifest: ${entry.path}`)
       continue
     }
-    const declaresInkstone = isRecord(raw) && raw.format === MARKDOWN_BACKUP_FORMAT
-    if (legacyPath || declaresInkstone) manifestSeen = true
+    const declaresWiki = isRecord(raw) && raw.format === MARKDOWN_BACKUP_FORMAT
+    if (legacyPath || declaresWiki) manifestSeen = true
     const manifest = parseMarkdownBackupManifest(raw)
     if (!manifest) {
-      if (siblingComplete && declaresInkstone) {
+      if (siblingComplete && declaresWiki) {
         throw new Error(`The completed backup has an invalid or unsupported manifest: ${entry.path}`)
       }
       continue
@@ -1775,7 +1775,7 @@ async function selectCompleteZipBackup(entries: readonly UnzippedEntry[]): Promi
     }
   }
 
-  if (manifestSeen) throw new Error('The ZIP contains an incomplete Inkstone backup without a valid COMPLETE marker')
+  if (manifestSeen) throw new Error('The ZIP contains an incomplete Wiki backup without a valid COMPLETE marker')
   return null
 }
 

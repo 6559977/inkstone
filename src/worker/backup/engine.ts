@@ -83,9 +83,9 @@ export async function runBackup(env: Env, userId: string, options: RunOptions): 
 
   const heartbeat = setInterval(() => {
     void release.renew().then((ok) => {
-      if (!ok) console.error(`[inkstone] Backup lease was lost for ${userId}`)
+      if (!ok) console.error(`[wiki] Backup lease was lost for ${userId}`)
     }).catch((error) => {
-      console.warn('[inkstone] Backup lease renewal failed:', error instanceof Error ? error.message : error)
+      console.warn('[wiki] Backup lease renewal failed:', error instanceof Error ? error.message : error)
     })
   }, BACKUP_LEASE_RENEW_MS)
   try {
@@ -293,7 +293,7 @@ async function persistRunSafely(
   try {
     await persistRun(env, userId, run, note)
   } catch (error) {
-    console.error(`[inkstone] Backup completed, but writing the run record failed (${run.id}):`, error)
+    console.error(`[wiki] Backup completed, but writing the run record failed (${run.id}):`, error)
   }
 }
 
@@ -307,7 +307,7 @@ async function recordOutcomeSafely(
   try {
     await updateTargetStates(env, userId, run.results, targets)
   } catch (error) {
-    console.error(`[inkstone] Backup completed, but writing target state failed (${run.id}):`, error)
+    console.error(`[wiki] Backup completed, but writing target state failed (${run.id}):`, error)
   }
 }
 

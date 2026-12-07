@@ -55,7 +55,7 @@ export async function drainAttachmentCleanup(
       await deleteAttachmentObjects(env, storage, rows.map((row) => row.key))
       deleted.push(...rows)
     } catch (error) {
-      console.warn('[inkstone] Attachment object cleanup will retry later:', error)
+      console.warn('[wiki] Attachment object cleanup will retry later:', error)
     }
   }
 
@@ -77,7 +77,7 @@ export async function runAttachmentCleanup(env: Env): Promise<void> {
       if (!result.pending || result.processed === 0) break
     }
   } catch (error) {
-    console.warn('[inkstone] Attachment object cleanup will retry during the next scheduled run:', error)
+    console.warn('[wiki] Attachment object cleanup will retry during the next scheduled run:', error)
   }
 }
 

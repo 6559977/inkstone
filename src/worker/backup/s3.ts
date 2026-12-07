@@ -246,10 +246,10 @@ async function abortMultipart(
     })
     await response.body?.cancel().catch(() => {})
     if (!response.ok && response.status !== 404) {
-      console.warn(`[inkstone] S3 multipart cleanup failed: HTTP ${response.status} (${key})`)
+      console.warn(`[wiki] S3 multipart cleanup failed: HTTP ${response.status} (${key})`)
     }
   } catch (error) {
-    console.warn('[inkstone] S3 multipart cleanup failed:', friendlyError(error))
+    console.warn('[wiki] S3 multipart cleanup failed:', friendlyError(error))
   }
 }
 
@@ -416,7 +416,7 @@ export async function s3Test(
         if (cleanupError) {
           if (readWriteSucceeded) throw cleanupError
           if (primaryFailure) primaryFailure.message += `. ${cleanupError.message}`
-          console.warn('[inkstone] S3 test object cleanup failed:', cleanupError.message)
+          console.warn('[wiki] S3 test object cleanup failed:', cleanupError.message)
         }
       }
     }

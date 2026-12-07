@@ -97,6 +97,6 @@ export async function notifySyncHub(
     })
   } catch (err) {
 
-    console.warn('[inkstone] Realtime broadcast failed:', err instanceof Error ? err.message : err)
+    console.warn('[wiki] Realtime broadcast failed:', err instanceof Error ? err.message : err)
   }
 }

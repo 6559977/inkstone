@@ -1013,7 +1013,7 @@ export function createDemoBackend(): DemoBackend {
             maxTotalBytes: LIMITS.importArchiveExpandedMaxBytes,
           })
           const bundleEntry = entries.find((entry) => entry.path.endsWith('inkstone-export.json'))
-          if (!bundleEntry) throw new Error('The ZIP does not contain an Inkstone export')
+          if (!bundleEntry) throw new Error('The ZIP does not contain an Wiki export')
           await importBundle(
             state,
             JSON.parse(new TextDecoder().decode(bundleEntry.data)),
@@ -1050,7 +1050,7 @@ function demoMcpSettings(now = Date.now()): McpSettingsInfo {
   return {
     enabled: true,
     canManageGlobal: true,
-    endpoint: 'https://your-inkstone.example/mcp',
+    endpoint: 'https://your-wiki.example/mcp',
     oauth: true,
     preferences: {
       writeEnabled: true,
@@ -1350,7 +1350,7 @@ async function exportResponse(state: DemoState, format: 'json' | 'zip'): Promise
     return new Response(JSON.stringify(baseBundle, null, 2), {
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'Content-Disposition': 'attachment; filename="inkstone-demo.json"',
+        'Content-Disposition': 'attachment; filename="wiki-demo.json"',
       },
     })
   }
@@ -1405,7 +1405,7 @@ async function exportResponse(state: DemoState, format: 'json' | 'zip'): Promise
   return new Response(data as BodyInit, {
     headers: {
       'Content-Type': 'application/zip',
-      'Content-Disposition': 'attachment; filename="inkstone-demo.zip"',
+      'Content-Disposition': 'attachment; filename="wiki-demo.zip"',
     },
   })
 }

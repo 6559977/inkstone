@@ -252,7 +252,7 @@ function loginPage(clientName: string, locale: AppLocale, currentUrl: string): s
       </section>
       <form id="login" class="login-form">
         <section class="form-section" aria-labelledby="account-title">
-          <h2 id="account-title">${copy.inkstoneAccount}</h2>
+          <h2 id="account-title">${copy.wikiAccount}</h2>
           <label class="field"><span>${copy.username}</span><input name="username" autocomplete="username" maxlength="32" required autofocus></label>
           <label class="field"><span>${copy.password}</span><input name="password" type="password" autocomplete="current-password" maxlength="${LIMITS.passwordMaxLength}" required></label>
         </section>
@@ -292,7 +292,7 @@ function errorPage(message: string, locale: AppLocale, currentUrl: string): stri
         <span class="brand-mark">${logoMark()}</span>
         <div class="request-copy"><h1>${copy.authorizationFailed}</h1><p>${escapeHtml(message)}</p></div>
       </section>
-      <div class="actions"><a class="primary link" href="/">${copy.openInkstone}</a></div>
+      <div class="actions"><a class="primary link" href="/">${copy.openWiki}</a></div>
     </div>`, locale, currentUrl)
 }
 
@@ -322,14 +322,14 @@ function authorizationCopy(locale: AppLocale) {
       allowAccess: '允许访问',
       signInTitle: (clientName: string) => `登录以授权 ${clientName}`,
       passwordOnly: '密码只会发送到当前 Wiki 部署。',
-      inkstoneAccount: 'Wiki 账户',
+      wikiAccount: 'Wiki 账户',
       username: '用户名',
       password: '密码',
       signInContinue: '登录并继续',
       needAccount: '还没有账户？请先在另一个标签页打开 Wiki。',
       signInFailed: '登录失败',
       authorizationFailed: '授权失败',
-      openInkstone: '打开 Wiki',
+      openWiki: '打开 Wiki',
       mcpDisabled: 'MCP 已在 Wiki 设置中停用。',
       unknownClient: '未知的 OAuth 客户端。',
       sessionExpired: 'Wiki 会话已过期，请登录后重试。',
@@ -359,14 +359,14 @@ function authorizationCopy(locale: AppLocale) {
     allowAccess: 'Allow access',
     signInTitle: (clientName: string) => `Sign in to authorize ${clientName}`,
     passwordOnly: 'Your password is sent only to this Wiki deployment.',
-    inkstoneAccount: 'Wiki account',
+    wikiAccount: 'Wiki account',
     username: 'Username',
     password: 'Password',
     signInContinue: 'Sign in and continue',
     needAccount: 'Need an account? Open Wiki in another tab first.',
     signInFailed: 'Sign-in failed',
     authorizationFailed: 'Authorization failed',
-    openInkstone: 'Open Wiki',
+    openWiki: 'Open Wiki',
     mcpDisabled: 'MCP is disabled in Wiki settings.',
     unknownClient: 'Unknown OAuth client.',
     sessionExpired: 'Your Wiki session expired. Sign in and try again.',

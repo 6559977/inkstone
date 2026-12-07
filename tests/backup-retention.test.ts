@@ -9,7 +9,7 @@ let sqlite: DatabaseSync
 let db: D1Database
 const target = { id: 'target', user_id: 'user', type: 'webdav', config: '{"url":"https://dav.example.com/","prefix":"notes"}' } as TargetRow
 const snapshot = (day: number) => ({ stamp: `202610${String(day).padStart(2, '0')}-000000-000`, createdAt: new Date(Date.UTC(2026, 9, day)) })
-const path = (day: number) => `backups/inkstone-backup-${snapshot(day).stamp}.zip`
+const path = (day: number) => `backups/wiki-backup-${snapshot(day).stamp}.zip`
 
 beforeEach(() => {
   vi.stubGlobal('crypto', webcrypto)

@@ -7,7 +7,7 @@ const rootFile = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 const CORE_PUBLIC_ASSETS = [
   'apple-touch-icon.png',
-  'inkstone-logo.svg',
+  'wiki-logo.svg',
   'manifest.webmanifest',
   'pwa-192x192.png',
   'pwa-512x512.png',
@@ -42,9 +42,9 @@ type BuildAsset = {
 
 type BuildBundle = Record<string, BuildChunk | BuildAsset>
 
-export function inkstonePwa(): Plugin {
+export function wikiPwa(): Plugin {
   return {
-    name: 'inkstone:pwa',
+    name: 'wiki:pwa',
     apply: 'build',
     applyToEnvironment: (environment) => environment.name === 'client',
     generateBundle(_options, bundle) {

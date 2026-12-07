@@ -308,7 +308,7 @@ filesRoutes.delete('/:id', requireAuth, async (c) => {
   if (!results.at(-1)?.meta.changes) throw ApiError.notFound('Attachment not found')
 
   const cleanup = await drainAttachmentCleanup(c.env, userId).catch((error) => {
-    console.warn('[inkstone] Attachment deletion will retry later:', error)
+    console.warn('[wiki] Attachment deletion will retry later:', error)
     return { processed: 0, pending: true }
   })
   return c.json({ ok: true, cleanupPending: cleanup.pending })
@@ -427,7 +427,7 @@ filesRoutes.post('/prune', requireAuth, async (c) => {
   await flush()
 
   const cleanup = await drainAttachmentCleanup(c.env, userId).catch((error) => {
-    console.warn('[inkstone] Attachment cleanup will retry later:', error)
+    console.warn('[wiki] Attachment cleanup will retry later:', error)
     return { processed: 0, pending: true }
   })
   return c.json({ removed, freedBytes, cleanupPending: cleanup.pending })

@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import type { Plugin, UserConfigFnPromise } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { inkstonePwa } from './pwa.config.ts'
+import { wikiPwa } from './pwa.config.ts'
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 const ephemeralDevState = process.env.INKSTONE_EPHEMERAL_DEV === '1'
@@ -68,7 +68,7 @@ const config: UserConfigFnPromise = async ({ mode, command }) => ({
     react(),
     katexWoff2Only(),
     tailwindcss(),
-    inkstonePwa(),
+    wikiPwa(),
     ...(mode === 'demo'
       ? []
       : [

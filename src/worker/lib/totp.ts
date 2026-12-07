@@ -18,7 +18,7 @@ export function buildTotpUri(input: {
   issuer: string
   account: string
 }): string {
-  const issuer = normalizeLabel(input.issuer, 'Inkstone')
+  const issuer = normalizeLabel(input.issuer, 'Wiki')
   const account = normalizeLabel(input.account, 'account')
   const label = `${encodeURIComponent(issuer)}:${encodeURIComponent(account)}`
   const query = new URLSearchParams({

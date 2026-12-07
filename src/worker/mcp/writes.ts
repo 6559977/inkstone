@@ -35,7 +35,7 @@ export async function createMcpNote(
   },
 ): Promise<Note> {
   const id = input.noteId ?? newId()
-  if (!isValidId(id)) throw ApiError.badRequest('note_id must be a valid Inkstone note id')
+  if (!isValidId(id)) throw ApiError.badRequest('note_id must be a valid Wiki note id')
   return runIdempotent({
     db: context.env.DB,
     userId: context.userId,

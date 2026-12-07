@@ -533,7 +533,7 @@ function TargetForm({ target, onClose, onSaved, }: {
           </>)}
 
         <Field label={t("settings.subdirectory")} hint={t("settings.store_backups_in_this_directory_or_leave_blank_to_use_the_root_directory")}>
-          <Input value={form.prefix} onChange={(e) => setForm({ ...form, prefix: e.target.value })} placeholder="inkstone"/>
+          <Input value={form.prefix} onChange={(e) => setForm({ ...form, prefix: e.target.value })} placeholder="wiki"/>
         </Field>
 
         {result && (<div role={result.ok ? 'status' : 'alert'} className={cn('flex items-start gap-2 rounded-[var(--r-md)] px-3 py-2.5 text-[12px] leading-relaxed', result.ok

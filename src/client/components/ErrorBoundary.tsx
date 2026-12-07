@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
     this.props.onError?.(error, info)
-    console.error('[inkstone] Render error caught by boundary:', error, info)
+    console.error('[wiki] Render error caught by boundary:', error, info)
   }
 
   handleReload = (): void => {

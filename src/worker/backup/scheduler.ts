@@ -20,7 +20,7 @@ export async function runScheduledBackups(env: Env): Promise<void> {
   try {
     await initializeDatabase(env)
   } catch (err) {
-    console.error('[inkstone] Scheduled task: database is not ready', err)
+    console.error('[wiki] Scheduled task: database is not ready', err)
     return
   }
 
@@ -67,10 +67,10 @@ export async function runScheduledBackups(env: Env): Promise<void> {
 
         const run = await runBackup(env, user.id, { trigger: 'cron' })
         console.log(
-          `[inkstone] Scheduled backup ${user.id}: ${run.status}, ${run.results.length} targets, ${run.bytes} bytes`,
+          `[wiki] Scheduled backup ${user.id}: ${run.status}, ${run.results.length} targets, ${run.bytes} bytes`,
         )
       } catch (err) {
-        console.error(`[inkstone] User ${user.id} scheduled backup failed:`, err)
+        console.error(`[wiki] User ${user.id} scheduled backup failed:`, err)
       }
     })
 
@@ -81,7 +81,7 @@ export async function runScheduledBackups(env: Env): Promise<void> {
   try {
     await trimChangeLogIfDue(env, now)
   } catch (error) {
-    console.warn('[inkstone] Failed to trim the change log:', error)
+    console.warn('[wiki] Failed to trim the change log:', error)
   }
 }
 

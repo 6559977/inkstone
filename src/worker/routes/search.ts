@@ -132,7 +132,7 @@ export async function searchUserNotes(
       useFts = !(await hasPendingFtsWork(db, userId))
     } catch (error) {
       console.warn(
-        '[inkstone] FTS queue check failed; falling back to LIKE:',
+        '[wiki] FTS queue check failed; falling back to LIKE:',
         error instanceof Error ? error.message : error,
       )
       useFts = false
@@ -144,7 +144,7 @@ export async function searchUserNotes(
       return { results: await ftsSearch(db, userId, query, limit), mode: 'fts', query }
     } catch (error) {
       console.warn(
-        '[inkstone] FTS query failed; falling back to LIKE:',
+        '[wiki] FTS query failed; falling back to LIKE:',
         error instanceof Error ? error.message : error,
       )
     }

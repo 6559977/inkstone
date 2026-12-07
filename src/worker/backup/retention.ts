@@ -27,7 +27,7 @@ export async function retainSuccessfulBackup(
      ORDER BY created_at DESC, archive_path DESC LIMIT 51 OFFSET ?4`,
   ).bind(target.user_id, target.id, destination, keep).all<{ archive_path: string }>()
   for (const row of results.slice(0, 50)) {
-    if (row.archive_path === archivePath || !/^backups\/inkstone-backup-\d{8}-\d{6}-\d{3}\.zip$/.test(row.archive_path)) continue
+    if (row.archive_path === archivePath || !/^backups\/(?:inkstone|wiki)-backup-\d{8}-\d{6}-\d{3}\.zip$/.test(row.archive_path)) continue
     await remove(row.archive_path)
     await db.prepare(
       `DELETE FROM backup_archives WHERE user_id = ?1 AND target_id = ?2 AND destination = ?3 AND archive_path = ?4`,

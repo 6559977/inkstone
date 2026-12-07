@@ -143,7 +143,7 @@ export async function persistAttachment(
           .bind(attachmentCleanupTarget(storage, objectKey), input.userId, Date.now())
           .run()
           .catch(() => {})
-        console.warn('[inkstone] Attachment cleanup after a write rollback will retry later:', cleanupError)
+        console.warn('[wiki] Attachment cleanup after a write rollback will retry later:', cleanupError)
       }
     }
     throw error
@@ -219,6 +219,6 @@ export async function rollbackPersistedAttachments(
   }
   await flush()
   await drainAttachmentCleanup(env).catch((error) => {
-    console.warn('[inkstone] Attachment cleanup after an import rollback will retry later:', error)
+    console.warn('[wiki] Attachment cleanup after an import rollback will retry later:', error)
   })
 }

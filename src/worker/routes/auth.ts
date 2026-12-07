@@ -170,7 +170,7 @@ authRoutes.post('/register', async (c) => {
   }
 
   await seedWorkspace(c.env, id, locale).catch((err) => {
-    console.warn('[inkstone] Failed to initialize sample content; the account remains usable:', err)
+    console.warn('[wiki] Failed to initialize sample content; the account remains usable:', err)
   })
   const token = await rotateSession(c, id)
   writeSessionCookie(c, token)
@@ -322,7 +322,7 @@ authRoutes.put('/profile', requireAuth, async (c) => {
 
   if (previousAvatar) {
     await drainAttachmentCleanup(c.env, current.id).catch((error) => {
-      console.warn('[inkstone] Replaced avatar cleanup will retry later:', error)
+      console.warn('[wiki] Replaced avatar cleanup will retry later:', error)
     })
   }
 

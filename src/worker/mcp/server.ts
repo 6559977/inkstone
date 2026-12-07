@@ -56,7 +56,7 @@ export interface McpAuthProps {
   scopes: string[]
 }
 
-export interface InkstoneMcpServerOptions {
+export interface WikiMcpServerOptions {
   env: Env
   auth: McpAuthProps
   origin: string
@@ -77,7 +77,7 @@ const operationId = z.string().min(8).max(128).describe('Stable UUID or unique r
 const noteId = z.string().refine(isValidId, 'Invalid Wiki note id')
 const expectedRev = z.number().int().positive().describe('Current note rev returned by read_note or fetch')
 
-export function createInkstoneMcpServer(options: InkstoneMcpServerOptions): McpServer {
+export function createWikiMcpServer(options: WikiMcpServerOptions): McpServer {
   const server = new McpServer(
     { name: 'Wiki Knowledge Base', version: '1.0.0' },
     { instructions: INSTRUCTIONS },
@@ -955,7 +955,7 @@ export function createInkstoneMcpServer(options: InkstoneMcpServerOptions): McpS
 
 async function customTool(
   ctx: ServerContext,
-  options: InkstoneMcpServerOptions,
+  options: WikiMcpServerOptions,
   callback: () => Promise<unknown>,
 ) {
   return safeTool(async () => {
@@ -967,7 +967,7 @@ async function customTool(
 
 async function writeTool(
   ctx: ServerContext,
-  options: InkstoneMcpServerOptions,
+  options: WikiMcpServerOptions,
   scope: string,
   callback: () => Promise<unknown>,
 ) {
@@ -1052,7 +1052,7 @@ function toolError(error: unknown): Record<string, unknown> {
       },
     }
   }
-  console.error('[inkstone] MCP tool failed:', error)
+  console.error('[wiki] MCP tool failed:', error)
   return { error: { code: 'internal', message: 'Wiki could not complete the tool call' } }
 }
 

@@ -707,7 +707,7 @@ async function createSchema(db: D1Database): Promise<DatabaseState> {
     state = { ftsEnabled: true }
   } catch (error) {
     console.warn(
-      '[inkstone] Full-text index initialization or upgrade failed; search will use LIKE:',
+      '[wiki] Full-text index initialization or upgrade failed; search will use LIKE:',
       error instanceof Error ? error.message : error,
     )
     state = { ftsEnabled: false }

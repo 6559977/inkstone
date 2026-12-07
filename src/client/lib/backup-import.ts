@@ -153,11 +153,11 @@ async function selectLatestCompleteBackup(files: readonly File[]): Promise<Backu
       if (siblingComplete) throw new Error(t('settings.backup_manifest_invalid', { value0: path }))
       continue
     }
-    const declaresInkstone = isRecord(raw) && raw.format === MARKDOWN_BACKUP_FORMAT
-    if (legacyPath || declaresInkstone) manifestSeen = true
+    const declaresWiki = isRecord(raw) && raw.format === MARKDOWN_BACKUP_FORMAT
+    if (legacyPath || declaresWiki) manifestSeen = true
     const manifest = parseMarkdownBackupManifest(raw)
     if (!manifest) {
-      if (siblingComplete && declaresInkstone) {
+      if (siblingComplete && declaresWiki) {
         throw new Error(t('settings.backup_manifest_invalid', { value0: path }))
       }
       continue
