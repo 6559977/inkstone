@@ -1,6 +1,7 @@
 import { EditorSelection, EditorState } from '@codemirror/state'
+import { markdown } from '@codemirror/lang-markdown'
 import { describe, expect, it } from 'vitest'
-import { completeCodeFenceOnEnter, insertMathBlock, setHeading, toggleComment } from './commands'
+import { completeCodeFenceOnEnter, insertMathBlock, setHeading, toggleComment, toggleParagraphIndent } from './commands'
 import { renderMarkdown } from '../lib/markdown/renderer'
 
 function runFenceCompletion(doc: string, cursor = doc.length) {
@@ -28,6 +29,16 @@ describe('completeCodeFenceOnEnter', () => {
 })
 
 describe('toolbar formatting commands', () => {
+  it('toggles the current paragraph without changing adjacent paragraphs', () => {
+    const doc = 'First\n\nSecond line\nContinued\n\nThird'
+    let state = EditorState.create({ doc, selection: EditorSelection.cursor(doc.indexOf('Continued')), extensions: [markdown()] })
+    const toggle = () => toggleParagraphIndent({ state, dispatch: (transaction) => { state = transaction.state } })
+    expect(toggle()).toBe(true)
+    expect(state.doc.toString()).toBe(doc.replace('Second', '\u3000\u3000Second'))
+    expect(renderMarkdown(state.doc.toString()).html).toContain('\u3000\u3000Second line')
+    expect(toggle()).toBe(true)
+    expect(state.doc.toString()).toBe(doc)
+  })
   it('restores selected headings to body text without changing ordinary lines', () => {
     const doc = '# Title\nBody\n### Section'
     let state = EditorState.create({ doc, selection: EditorSelection.range(0, doc.length) })

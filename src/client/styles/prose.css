@@ -24,6 +24,13 @@
   margin: 0 0 0.72em;
   text-wrap: pretty;
 }
+.ink-prose > p:has(+ p[data-blank-lines]) {
+  margin-block-end: 0;
+}
+.ink-prose > p + p[data-blank-lines] {
+  margin-block-start: 1lh;
+  margin-block-start: calc(attr(data-blank-lines type(<number>), 1) * 1lh);
+}
 .ink-prose > *:last-child {
   margin-bottom: 0;
 }

@@ -15,6 +15,7 @@ import { pasteExtension, type PasteHandlers } from './paste';
 import { completeCodeFenceOnEnter, smartEnter, tableTab } from './commands';
 import { editorKeymap } from './shortcuts';
 import { livePreview } from './live-preview';
+import { editableTables } from './editable-table';
 import { noteSearch } from './search';
 import type { Heading } from '../lib/markdown/renderer';
 import { t } from "../lib/i18n";
@@ -93,6 +94,7 @@ export function CodeEditor({ value, live = false, noteTitle = '', onHeadings, on
             }),
             editorTheme(),
             markdownDecorations,
+            editableTables,
             liveCompartment.current.of(live ? livePreview((headings) => cbRef.current.onHeadings?.(headings), () => cbRef.current.noteTitle) : []),
             focusModePlugin,
             typewriterPlugin,

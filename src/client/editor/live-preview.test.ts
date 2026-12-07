@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { renderMarkdownBlocks } from '../lib/markdown/renderer';
+import { renderMarkdown, renderMarkdownBlocks } from '../lib/markdown/renderer';
 import { mergeSettings, mergeSettingsPatch } from '@shared/constants';
 
 describe('live preview Markdown compatibility', () => {
+    it('retains single line breaks and the number of blank lines between paragraphs', () => {
+        const { html } = renderMarkdown('First line\nSecond line\n\nThird line\n\n\nFourth line');
+        expect(html).toMatch(/First line<br\s*\/?>\nSecond line/);
+        expect(html).toMatch(/<p[^>]*data-blank-lines="1"[^>]*>Third line/);
+        expect(html).toMatch(/<p[^>]*data-blank-lines="2"[^>]*>Fourth line/);
+    });
     it('defaults to live rendering and preserves an explicit opt-out across settings updates', () => {
         expect(mergeSettings({}).editor.livePreview).toBe(true);
         expect(mergeSettings({ editor: { livePreview: 'false' } }).editor.livePreview).toBe(true);

@@ -63,7 +63,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
     language: 'zh-CN',
     theme: 'system',
     accent: 'cinnabar',
-    background: 'paper',
+    background: 'white',
     density: 'comfortable',
     proseFont: 'sans',
     proseSize: 16,

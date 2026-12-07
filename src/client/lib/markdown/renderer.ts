@@ -53,7 +53,7 @@ export interface FenceInfo {
 const md = new MarkdownIt({
     html: true,
     linkify: true,
-    breaks: false,
+    breaks: true,
     typographer: false,
     langPrefix: 'language-',
 });
@@ -539,6 +539,16 @@ md.renderer.rules.link_open = (tokens, index, options, env, self) => {
         ? defaultLink(tokens, index, options, env, self)
         : self.renderToken(tokens, index, options);
 };
+md.core.ruler.push('paragraph_spacing', (state) => {
+    for (const [index, token] of state.tokens.entries()) {
+        if (token.type !== 'paragraph_open' || token.level !== 0 || !token.map) continue;
+        const previous = state.tokens[index - 3];
+        if (previous?.type !== 'paragraph_open' || previous.level !== 0 || !previous.map) continue;
+        const blankLines = token.map[0] - previous.map[1];
+        if (blankLines > 0) token.attrSet('data-blank-lines', String(blankLines));
+    }
+});
+
 md.core.ruler.push('source_lines', (state) => {
     for (const token of state.tokens) {
         if (token.map && token.type.endsWith('_open') && token.level === 0) {

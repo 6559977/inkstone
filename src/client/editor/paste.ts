@@ -172,7 +172,13 @@ export function htmlToMarkdown(html: string): string {
             return '';
         const el = node as HTMLElement;
         const tag = el.tagName.toLowerCase();
-        const children = () => [...el.childNodes].map((child) => walk(child, listIndent)).join('');
+        const children = () => [...el.childNodes].reduce((text, child) => {
+            const next = walk(child, listIndent);
+            return /(?:^|[^\n])\n[ \t]*$/.test(text) && next.startsWith('\n') && !next.startsWith('\n\n')
+                && child.nodeType === Node.ELEMENT_NODE && /^(div|p)$/i.test((child as Element).tagName)
+                ? text.replace(/[ \t]+$/, '') + next.slice(1)
+                : text + next;
+        }, '');
         switch (tag) {
             case 'h1':
             case 'h2':
@@ -181,8 +187,11 @@ export function htmlToMarkdown(html: string): string {
             case 'h5':
             case 'h6':
                 return `\n\n${'#'.repeat(Number(tag[1]))} ${children().trim()}\n\n`;
-            case 'p':
-                return `\n\n${children().trim()}\n\n`;
+            case 'div':
+            case 'p': {
+                const text = children().trim();
+                return text ? `\n${text}\n` : '';
+            }
             case 'br':
                 return '\n';
             case 'hr':

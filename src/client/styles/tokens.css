@@ -119,9 +119,9 @@
   --bg-sunken: #f1efe9;
   --bg-base: #f7f5f1;
   --bg-editor: #fdfcfa;
-  --bg-surface: oklch(100% 0 0);
-  --bg-raised: oklch(100% 0 0);
-  --bg-overlay: oklch(100% 0 0);
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-overlay: #ffffff;
   --bg-inset: oklch(96.8% 0.005 90);
   --bg-hover: oklch(20% 0.01 265 / 4%);
   --bg-active: oklch(20% 0.01 265 / 7%);
@@ -133,7 +133,6 @@
   --text-primary: oklch(21% 0.01 265);
   --text-secondary: oklch(44% 0.01 265);
   --text-tertiary: oklch(58% 0.009 265);
-  /* Small labels are used on both the editor and the darker sunken sidebar. */
   --text-quaternary: oklch(51% 0.008 265);
   --text-inverse: oklch(99% 0 0);
 
@@ -166,13 +165,10 @@
 
 
 :root[data-theme='light'][data-background='white'] {
-  --bg-sunken: #f7f7f8;
+  --bg-sunken: #ffffff;
   --bg-base: #ffffff;
   --bg-editor: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-raised: #ffffff;
-  --bg-overlay: #ffffff;
-  --bg-inset: #f4f5f6;
+  --bg-inset: #ffffff;
 }
 
 :root[data-theme='dark'][data-background='white'] {

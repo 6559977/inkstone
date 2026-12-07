@@ -1,12 +1,16 @@
 import { useRef, useState, type ReactNode, type RefObject } from 'react';
+import { redo, undo } from '@codemirror/commands';
 import type { EditorView } from '@codemirror/view';
+import { IndentIncrease, Redo2, Undo2 } from 'lucide-react';
 import { Blocks, Bold, Braces, ChevronDown, Code, FileText, Heading, Highlighter, Image as ImageIcon, Italic, Link2, List, ListOrdered, ListTodo, Quote, Search, Sigma, Strikethrough, Table } from 'lucide-react';
-import { IconButton } from '../../components/primitives';
-import { Menu, Tooltip, type MenuItem } from '../../components/overlay';
+import { Button, IconButton } from '../../components/primitives';
+import { Input } from '../../components/form';
+import { Menu, Modal, Tooltip, type MenuItem } from '../../components/overlay';
 import { cn } from '../../lib/cn';
 import { insertAdvancedCodeBlock, insertBlockId, insertCallout, insertCodeBlock, insertDetails, insertFootnote, insertFrontMatter, insertHorizontalRule, insertImage, insertLink, insertMathBlock, insertMermaid, insertTable, insertTabs, insertTag, setHeading, toggleBlockReference, toggleBold, toggleBulletList, toggleComment, toggleHighlight, toggleInlineCode, toggleInlineMath, toggleItalic, toggleNoteEmbed, toggleOrderedList, toggleQuote, toggleStrikethrough, toggleTaskList, toggleWikiLink } from '../../editor/commands';
 import { t } from '../../lib/i18n';
 import { editorCombo } from '../../editor/shortcuts';
+import { toggleParagraphIndent } from '../../editor/commands';
 import { openFindPanel } from '../../editor/search';
 
 type ToolbarMenu = 'heading' | 'reference' | 'image' | 'note' | 'code' | 'math' | 'block';
@@ -25,6 +29,11 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
     const mathRef = useRef<HTMLButtonElement>(null);
     const blockRef = useRef<HTMLButtonElement>(null);
     const [openMenu, setOpenMenu] = useState<ToolbarMenu | null>(null);
+    const [tableDialogOpen, setTableDialogOpen] = useState(false);
+    const addTable = (rows: number, columns: number) => {
+        setTableDialogOpen(false);
+        run(insertTable(rows, columns))();
+    };
     const toggleMenu = (menu: ToolbarMenu) => setOpenMenu((current) => current === menu ? null : menu);
     const run = (command: (target: EditorView) => boolean) => () => {
         setOpenMenu(null);
@@ -104,6 +113,10 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
         else if (view) openFindPanel(view);
       }}><Search size={14}/></ToolButton>
       <Divider />
+      <ToolButton label={t('common.undo')} combo={editorCombo('undo')} onClick={run(undo)}><Undo2 size={14}/></ToolButton>
+      <ToolButton label={t('command.redo')} combo={editorCombo('redo')} onClick={run(redo)}><Redo2 size={14}/></ToolButton>
+      <ToolButton label={t('settings.paragraph_indent')} onClick={run(toggleParagraphIndent)}><IndentIncrease size={14}/></ToolButton>
+      <Divider />
       {menuButton('heading', <Heading size={14}/>)}
       <Divider />
       <ToolButton label={t('common.bold')} combo={editorCombo('bold')} onClick={run(toggleBold)}><Bold size={14}/></ToolButton>
@@ -122,10 +135,38 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
       {menuButton('note', <FileText size={14}/>)}
       <Divider />
       {menuButton('code', <Braces size={14}/>, { label: t('workspace.code_block'), onClick: run(insertCodeBlock) })}
-      <ToolButton label={t('workspace.table')} onClick={run(insertTable)}><Table size={14}/></ToolButton>
+      <ToolButton label={t('workspace.table')} onClick={() => {
+        setOpenMenu(null);
+        setTableDialogOpen(true);
+      }}><Table size={14}/></ToolButton>
       {menuButton('math', <Sigma size={14}/>)}
       {menuButton('block', <Blocks size={14}/>)}
       {menus.map((menu) => <Menu key={menu.id} anchor={menu.anchor} open={openMenu === menu.id} onClose={() => setOpenMenu(null)} items={menu.items} width={menu.width} label={menu.label}/>)}
+      <Modal open={tableDialogOpen} onClose={() => setTableDialogOpen(false)} title={t('editor.insert_table')} width={420}>
+        <form className="space-y-4 p-4" onSubmit={(event) => {
+          event.preventDefault();
+          const values = new FormData(event.currentTarget);
+          const rows = Number(values.get('rows'));
+          const columns = Number(values.get('columns'));
+          addTable(rows, columns);
+        }}>
+          <div className="flex flex-wrap gap-2">
+            {[[2, 2], [3, 3], [5, 4]].map(([rows, columns]) => <Button key={`${rows}x${columns}`} type="button" onClick={() => addTable(rows!, columns!)}>{rows} × {columns}</Button>)}
+          </div>
+          <label className="block space-y-1">
+            <span>{t('editor.table_body_rows')}</span>
+            <Input data-autofocus name="rows" type="number" min={1} max={100} defaultValue={2} required/>
+          </label>
+          <label className="block space-y-1">
+            <span>{t('editor.table_columns')}</span>
+            <Input name="columns" type="number" min={1} max={30} defaultValue={3} required/>
+          </label>
+          <div className="flex justify-end gap-2">
+            <Button type="button" onClick={() => setTableDialogOpen(false)}>{t('common.cancel')}</Button>
+            <Button type="submit" variant="primary">{t('editor.insert_table')}</Button>
+          </div>
+        </form>
+      </Modal>
     </div>);
 }
 

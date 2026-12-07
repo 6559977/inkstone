@@ -121,7 +121,7 @@ function decorate(state: EditorState, live: LiveState, title: string): Decoratio
         const to = state.doc.line(Math.min(block.endLine, state.doc.lines)).to;
         const active = state.selection.ranges.some((range) =>
             (live.focused || !range.empty) && range.from <= to && range.to >= from);
-        if (active || from === to) continue;
+        if (active || from === to || block.html.startsWith('<div class="table-wrap"')) continue;
         ranges.push(Decoration.replace({ block: true, widget: new RenderedBlock(block, source, live.revision, title) }).range(from, to));
     }
     return Decoration.set(ranges, true);

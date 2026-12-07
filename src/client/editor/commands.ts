@@ -1,6 +1,28 @@
 import { EditorSelection, type ChangeSpec, type EditorState, type SelectionRange, type StateCommand } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
+import { syntaxTree } from '@codemirror/language';
 import { t } from "../lib/i18n";
+
+export const toggleParagraphIndent: StateCommand = ({ state, dispatch }) => {
+    const indent = '\u3000\u3000';
+    const { from, to, empty } = state.selection.main;
+    const changes: ChangeSpec[] = [];
+    syntaxTree(state).iterate({
+        from,
+        to,
+        enter(node) {
+            if (node.name !== 'Paragraph' || node.node.parent?.name !== 'Document') return;
+            const line = state.doc.lineAt(node.from);
+            if (empty ? from < line.from || from > node.to : to <= line.from || from >= node.to) return;
+            changes.push(line.text.startsWith(indent)
+                ? { from: line.from, to: line.from + indent.length }
+                : { from: line.from, insert: indent });
+        },
+    });
+    if (!changes.length) return false;
+    dispatch(state.update({ changes, userEvent: 'input' }));
+    return true;
+};
 
 
 export function toggleWrap(open: string, close = open): StateCommand {
@@ -409,10 +431,14 @@ export const insertFrontMatter: StateCommand = ({ state, dispatch }) => {
     }));
     return true;
 };
-export const insertTable: StateCommand = (target) => {
-    const template = [t("editor.column_1_column_2_column_3"), '| --- | --- | --- |', '|  |  |  |', ''].join('\n');
-    return insertPrefixedBlock(template, 2)(target);
-};
+export function insertTable(rows: number, columns: number): StateCommand {
+    const row = (cells: string[]) => `| ${cells.join(' | ')} |`;
+    const header = row(Array.from({ length: columns }, (_, index) => t('editor.table_column_value0', { value0: index + 1 })));
+    const divider = row(Array<string>(columns).fill('---'));
+    const emptyRow = row(Array<string>(columns).fill(''));
+    const template = [header, divider, ...Array<string>(rows).fill(emptyRow), ''].join('\n');
+    return insertPrefixedBlock(template, 2);
+}
 export const insertCodeBlock: StateCommand = ({ state, dispatch }) => {
     const changes = state.changeByRange((range) => {
         const selected = state.sliceDoc(range.from, range.to);

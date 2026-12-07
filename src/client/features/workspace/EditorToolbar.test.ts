@@ -34,6 +34,22 @@ function toolbarButton(label: string) {
 }
 
 describe('editor toolbar interactions', () => {
+  it('inserts a table with the requested number of rows and columns', async () => {
+    let state = EditorState.create()
+    await act(() => root.render(createElement(EditorToolbar, {
+      onPickImage: vi.fn(),
+      runCommand: (command) => command({ state, dispatch: (transaction: { state: EditorState }) => { state = transaction.state } } as never),
+    })))
+    await act(() => toolbarButton(t('workspace.table')).click())
+    const dialog = document.querySelector('[role="dialog"]')!
+    dialog.querySelector<HTMLInputElement>('input[name="rows"]')!.value = '4'
+    dialog.querySelector<HTMLInputElement>('input[name="columns"]')!.value = '2'
+    await act(() => dialog.querySelector<HTMLFormElement>('form')!.requestSubmit())
+    const lines = state.doc.toString().split('\n').filter((line) => line.startsWith('|'))
+    expect(lines).toHaveLength(6)
+    expect(lines.every((line) => line.split('|').length === 4)).toBe(true)
+    expect(document.querySelector('[role="dialog"]')).toBeNull()
+  })
   it('shows the actual link binding on hover and omits invented shortcuts for unbound actions', async () => {
     vi.useFakeTimers()
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
