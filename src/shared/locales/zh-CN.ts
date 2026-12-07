@@ -871,7 +871,7 @@ export const ZH_CN_MESSAGES = {
     "settings.show_outline_by_default": "默认显示大纲",
     "settings.show_toolbar": "显示工具栏",
     "settings.login_background": "登录页背景",
-    "settings.login_background_hint": "背景会显示给打开登录页的人。支持 JPG、PNG、WebP，最大 5 MB。",
+    "settings.login_background_hint": "背景会显示给打开登录页的人。支持 JPG、PNG、WebP，最大 5 MB。建议使用 1920 × 1080 像素（16:9）的横图，手机上可能裁切两侧。",
     "settings.upload_login_background": "上传背景图",
     "settings.restore_login_background": "恢复默认海边图",
     "settings.login_background_saved": "登录页背景已更新。",
@@ -1207,7 +1207,6 @@ aliases:
 - [ ] 点击笔记顶部标题，把它改成与正文不同的名称
 - [ ] 新建一个子文件夹，再把它拖到其他文件夹或同级位置
 - [ ] 按住 Alt 点击另一篇笔记，或选择**在侧边打开**，同时处理两篇笔记
-- [ ] 在 **设置 → 关于** 把 万象笔记 安装成可离线启动的 PWA
 - [ ] 打开 **设置 → MCP** 查看私有 AI 接入方式和权限
 - [ ] 在 **设置 → 备份** 添加一个备份目标
 - [ ] 给一篇笔记创建带口令的分享
@@ -1370,7 +1369,7 @@ console.log(\`Hello, \${name}!\`)
 
 内容会自动保存并同步到其他设备；断网时可以继续编辑，重新联网后会按顺序补传。普通操作会先在本地立即显示，后台保存失败才回滚；过期的同步结果不会覆盖更新的本地状态。
 
-在 **设置 → 关于** 可以安装 PWA。新版本会先提示再刷新，并在刷新前提交待保存的笔记；只有站长会收到部署版本更新提醒。现有数据库升级会自动执行带版本号、可重复安全运行的迁移，但更新自托管实例前仍应保留最新备份。
+现有数据库升级会自动执行带版本号、可重复安全运行的迁移。更新自托管实例前，请保留最新备份。
 
 在 **设置 → 备份** 中可添加多个 WebDAV/S3 目标并设置自动计划；在 **设置 → 数据** 中可导入或导出 \`.md\`、\`.zip\` 和完整 JSON。
 

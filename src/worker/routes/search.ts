@@ -130,7 +130,11 @@ export async function searchUserNotes(
     try {
       if (drain) await drainFtsQueue(db, userId, 50, true)
       useFts = !(await hasPendingFtsWork(db, userId))
-    } catch {
+    } catch (error) {
+      console.warn(
+        '[inkstone] FTS queue check failed; falling back to LIKE:',
+        error instanceof Error ? error.message : error,
+      )
       useFts = false
     }
   }

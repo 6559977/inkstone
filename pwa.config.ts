@@ -14,12 +14,6 @@ const CORE_PUBLIC_ASSETS = [
   'pwa-maskable-512x512.png',
 ] as const
 
-const OPTIONAL_PUBLIC_ASSETS = [
-  'inkstone-markdown-demo.svg',
-] as const
-
-const PUBLIC_ASSETS = [...CORE_PUBLIC_ASSETS, ...OPTIONAL_PUBLIC_ASSETS] as const
-
 const CORE_LAZY_MODULES = [
   '/src/client/App.tsx',
   '/src/client/features/shell/AppShell.tsx',
@@ -60,7 +54,7 @@ export function inkstonePwa(): Plugin {
       const allFiles = [...new Set([
         'index.html',
         ...bundleFiles,
-        ...PUBLIC_ASSETS,
+        ...CORE_PUBLIC_ASSETS,
       ])].sort()
       const coreFiles = collectCoreFiles(bundle as BuildBundle)
 
@@ -70,7 +64,7 @@ export function inkstonePwa(): Plugin {
         hash.update(entry.fileName)
         hash.update(entry.type === 'chunk' ? entry.code : entry.source)
       }
-      for (const fileName of PUBLIC_ASSETS) {
+      for (const fileName of CORE_PUBLIC_ASSETS) {
         hash.update(fileName)
         hash.update(readFileSync(rootFile(`./public/${fileName}`)))
       }

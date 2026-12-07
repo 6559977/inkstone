@@ -43,7 +43,7 @@ export const LIMITS = {
 
 export const ACCENTS: { name: AccentName; swatch: string; foreground: string }[] = [
   { name: 'cinnabar', swatch: 'oklch(58% 0.15 31)', foreground: 'white' },
-  { name: 'indigo', swatch: 'oklch(62% 0.16 252)', foreground: 'white' },
+  { name: 'indigo', swatch: '#3459dd', foreground: 'white' },
   { name: 'celadon', swatch: 'oklch(66% 0.13 150)', foreground: 'oklch(16% 0.008 265)' },
   { name: 'amber', swatch: 'oklch(76% 0.15 95)', foreground: 'oklch(16% 0.008 265)' },
   { name: 'terracotta', swatch: 'oklch(68% 0.1 205)', foreground: 'oklch(16% 0.008 265)' },
@@ -64,7 +64,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   appearance: {
     language: 'zh-CN',
     theme: 'system',
-    accent: 'cinnabar',
+    accent: 'indigo',
     background: 'white',
     density: 'comfortable',
     proseFont: 'sans',

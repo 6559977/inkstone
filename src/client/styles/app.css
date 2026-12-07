@@ -11,7 +11,7 @@
 }
 
 .ink-login {
-  --accent: #3459dd;
+  --accent: var(--brand-blue);
   --accent-ring: color-mix(in oklab, var(--accent) 24%, transparent);
   --login-image-tint: rgb(224 237 255 / 16%);
   --login-fallback: radial-gradient(ellipse at 50% 20%, #edf2ff, #f8faff 70%);
@@ -30,10 +30,10 @@
   background: #f7f9fd;
   font-size: 1rem;
 }
-.ink-login-submit { background: #3459dd; }
-.ink-login-submit:hover:enabled { background: #294ac7; }
+.ink-login-submit { background: var(--brand-blue); }
+.ink-login-submit:hover:enabled { background: var(--brand-blue-hover); }
 :root[data-theme='dark'] .ink-login {
-  --accent: #93acff;
+  --accent: var(--brand-blue-dark);
   --login-image-tint: rgb(14 24 46 / 46%);
   --login-fallback: radial-gradient(ellipse at 50% 20%, #1c2742, #151923 70%);
 }

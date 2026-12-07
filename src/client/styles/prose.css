@@ -45,7 +45,7 @@
   --share-canvas: var(--bg-editor);
 }
 .ink-share-bar {
-  background: color-mix(in oklab, var(--share-canvas) 94%, transparent);
+  background: color-mix(in oklab, var(--bg-sunken) 82%, var(--share-canvas));
 }
 .ink-share-container {
   width: min(var(--share-width), 100% - 2 * var(--share-gutter));
@@ -63,7 +63,7 @@
   border-color: var(--border-default);
 }
 .ink-prose.ink-share-prose thead {
-  background: color-mix(in oklab, var(--text-primary) 5%, var(--share-canvas));
+  background: color-mix(in oklab, var(--accent) 7%, var(--share-canvas));
 }
 .ink-prose.ink-share-prose :is(th, td) {
   height: 2.55em;

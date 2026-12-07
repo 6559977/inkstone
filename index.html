@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en-US" data-theme="light" data-accent="cinnabar" data-background="paper">
+<html lang="en-US" data-theme="light" data-accent="indigo" data-background="white">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content, maximum-scale=5" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="A private, self-hosted Markdown notebook built on Cloudflare." />
-    <meta name="theme-color" content="#1a1817" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#192334" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="万象笔记" />
@@ -23,8 +23,8 @@
           var raw = localStorage.getItem('inkstone.ui')
           var saved = raw ? JSON.parse(raw) : null
           var pref = (saved && saved.theme) || 'system'
-          var accent = (saved && saved.accent) || 'cinnabar'
-          var background = saved && saved.background === 'white' ? 'white' : 'paper'
+          var accent = (saved && saved.accent) || 'indigo'
+          var background = saved && saved.background === 'paper' ? 'paper' : 'white'
           var dark =
             pref === 'dark' ||
             (pref === 'system' &&
@@ -63,30 +63,27 @@
         inset: 0;
         display: grid;
         place-items: center;
-        background: light-dark(#faf9f7, #1a1817);
+        background: light-dark(#faf9f7, #192334);
         z-index: 9999;
         transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
       }
       html[data-theme='light'] #boot { background: #faf9f7; }
       html[data-theme='light'][data-background='white'] #boot { background: #fff; }
-      html[data-theme='dark'] #boot { background: #1a1817; }
+      html[data-theme='dark'] #boot { background: #192334; }
       #boot.done { opacity: 0; pointer-events: none; }
-      #boot svg { width: 34px; height: 34px; animation: bootPulse 1.5s ease-in-out infinite; }
+      #boot img { width: 44px; height: 44px; animation: bootPulse 1.5s ease-in-out infinite; }
       @keyframes bootPulse {
         0%, 100% { opacity: 0.28; transform: scale(0.97); }
         50% { opacity: 0.85; transform: scale(1); }
       }
       @media (prefers-reduced-motion: reduce) {
-        #boot svg { animation: none; opacity: 0.6; }
+        #boot img { animation: none; }
       }
     </style>
   </head>
   <body>
     <div id="boot" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none">
-        <rect x="4.2" y="4.2" width="23.6" height="23.6" rx="7.4" stroke="#b5482e" stroke-width="2.2" />
-        <path d="M16 9.4c2.3 3 4.6 5.4 4.6 8a4.6 4.6 0 1 1-9.2 0c0-2.6 2.3-5 4.6-8z" fill="#b5482e" />
-      </svg>
+      <img src="/pwa-192x192.png" width="44" height="44" alt="" />
     </div>
     <div id="root"></div>
     <script type="module" src="/src/client/main.tsx"></script>

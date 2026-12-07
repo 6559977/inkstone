@@ -2,6 +2,7 @@
 
 
 const BASE = process.argv[2] ?? 'http://localhost:7712'
+const productName = '\u4e07\u8c61\u7b14\u8bb0'
 let pass = 0
 let fail = 0
 
@@ -87,7 +88,7 @@ const owner = makeClient()
 console.log('[setup]')
 {
   const s = await owner.req('GET', '/api/auth/session')
-  check('site name is Inkstone', s.data?.site?.name === 'Inkstone', JSON.stringify(s.data?.site))
+  check('site reports the configured product name', s.data?.site?.name === productName, JSON.stringify(s.data?.site))
   check('fresh instance (not initialized)', s.data?.site?.initialized === false)
 
   const health = await fetch(BASE + '/api/health')
@@ -122,9 +123,9 @@ console.log('[register owner]')
   const notes = await owner.req('GET', '/api/notes?view=all')
   const list = notes.data?.notes ?? notes.data?.items ?? []
   check('workspace starts with exactly two bilingual notes', Array.isArray(list) && list.length === 2, `status=${notes.status} n=${list.length}`)
-  const englishWelcome = list.find((note) => /^Welcome to Inkstone/u.test(note.title ?? ''))
+  const englishWelcome = list.find((note) => note.title === `Welcome to ${productName}`)
   const chineseWelcome = list.find(
-    (note) => note.id !== englishWelcome?.id && /Inkstone/u.test(note.title ?? ''),
+    (note) => note.id !== englishWelcome?.id && note.title?.includes(productName),
   )
   check(
     'workspace includes Chinese and English welcome notes',
@@ -142,7 +143,7 @@ console.log('[register owner]')
     const full = await owner.req('GET', `/api/notes/${englishWelcome.id}`)
     const content = full.data?.content ?? ''
     check('English welcome note uses formal YAML Front Matter', /^---\r?\ntitle:/u.test(content))
-    check('English welcome note contains no Han text', !/\p{Script=Han}/u.test(content))
+    check('English welcome note contains no Han text except the product name', !/\p{Script=Han}/u.test(content.replaceAll(productName, '')))
     check('English welcome note documents Windows shortcuts only', /Ctrl \+ K/u.test(content) && !/[⌘]|\b(?:Command|Cmd|macOS)\b/u.test(content))
   }
 
@@ -311,15 +312,19 @@ console.log('[search filters and stable backlinks]')
   const eligible = await owner.req('POST', '/api/notes', {
     content: '# \u552f\u4e00\u5408\u683c\u641c\u7d22\u7ed3\u679c\n\nfilterneedleunique #filtermatchtag',
   })
-  const filtered = await owner.req(
-    'GET',
-    `/api/search?q=${encodeURIComponent('filterneedleunique tag:filtermatchtag')}&limit=1`,
-  )
+  const filterPath = `/api/search?q=${encodeURIComponent('filterneedleunique tag:filtermatchtag')}&limit=1`
+  let filtered = await owner.req('GET', filterPath)
+  const deadline = Date.now() + 12_000
+  while (filtered.status === 200 && filtered.data?.mode === 'like' && Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, 250))
+    filtered = await owner.req('GET', filterPath)
+  }
   check('create FTS filter fixtures', noisy.every((item) => item.status === 201) && eligible.status === 201)
   check(
     'FTS applies tag filters before ranking and limit',
     filtered.status === 200 && filtered.data?.mode === 'fts' &&
       filtered.data?.results?.length === 1 && filtered.data.results[0]?.note?.id === eligible.data?.id,
+    `search=${filtered.status} mode=${filtered.data?.mode} results=${filtered.data?.results?.length}`,
   )
 
   const [reindexed, editedDuringReindex] = await Promise.all([
@@ -862,7 +867,7 @@ if (noteId) {
       'X-Inkstone-Client': '1',
       Cookie: owner.jar.cookie,
     },
-    body: byteStream(11 * 1024 * 1024),
+    body: byteStream(26 * 1024 * 1024),
     duplex: 'half',
   })
   const streamedError = await streamedOversize.json().catch(() => null)
@@ -1102,11 +1107,37 @@ console.log('[registration toggle]')
   const member = makeClient()
   const reg2 = await member.req('POST', '/api/auth/register', { username: 'second-user', password: 'supersecret99', locale: 'en-US' })
   check('second user registers while open (member)', reg2.status === 201 && reg2.data?.user?.role === 'member')
+  const backgroundUrl = BASE + '/api/login-background'
+  const defaultBackground = await fetch(backgroundUrl, { redirect: 'manual' })
+  check('public login background defaults to the seaside image', defaultBackground.status === 302 && defaultBackground.headers.get('location') === '/login-seaside.jpg')
+  const backgroundImage = await (await fetch(BASE + '/pwa-192x192.png')).blob()
+  const backgroundHeaders = { 'X-Inkstone-Client': '1' }
+  const backgroundUpload = (client, image) => {
+    const form = new FormData()
+    form.set('image', image, 'background.png')
+    return fetch(backgroundUrl, { method: 'PUT', headers: { ...backgroundHeaders, Cookie: client.jar.cookie }, body: form })
+  }
+  const forbiddenBackground = await backgroundUpload(member, backgroundImage)
+  check('regular members cannot upload the login background', forbiddenBackground.status === 403)
+  const changedBackground = await backgroundUpload(owner, backgroundImage)
+  check('owner can upload a login background', changedBackground.status === 200)
+  const publicBackground = await fetch(backgroundUrl, { redirect: 'manual' })
+  const originalImage = Buffer.from(await backgroundImage.arrayBuffer())
+  check('public login reads the uploaded image bytes', publicBackground.status === 200 &&
+    originalImage.equals(Buffer.from(await publicBackground.arrayBuffer())))
+  const invalidBackground = await backgroundUpload(owner, new Blob(['invalid image'], { type: 'image/png' }))
+  check('invalid replacement is rejected', invalidBackground.status === 400)
+  const retainedBackground = await fetch(backgroundUrl, { redirect: 'manual' })
+  check('failed upload keeps the previous login background', retainedBackground.status === 200 &&
+    originalImage.equals(Buffer.from(await retainedBackground.arrayBuffer())))
+  const resetBackground = await owner.req('DELETE', '/api/login-background')
+  const restoredBackground = await fetch(backgroundUrl, { redirect: 'manual' })
+  check('owner can restore the default login background', resetBackground.status === 200 && restoredBackground.status === 302)
   const memberNotes = await member.req('GET', '/api/notes?view=all')
   const memberList = memberNotes.data?.notes ?? memberNotes.data?.items ?? []
-  const memberEnglishWelcome = memberList.find((note) => /^Welcome to Inkstone/u.test(note.title ?? ''))
+  const memberEnglishWelcome = memberList.find((note) => note.title === `Welcome to ${productName}`)
   const memberChineseWelcome = memberList.find(
-    (note) => note.id !== memberEnglishWelcome?.id && /Inkstone/u.test(note.title ?? ''),
+    (note) => note.id !== memberEnglishWelcome?.id && note.title?.includes(productName),
   )
   check(
     'English registration gets both welcome notes',
@@ -1117,7 +1148,7 @@ console.log('[registration toggle]')
     const englishWelcomeNote = await member.req('GET', `/api/notes/${memberEnglishWelcome.id}`)
     const content = englishWelcomeNote.data?.content ?? ''
     check('English welcome note uses formal YAML Front Matter', /^---\r?\ntitle:/u.test(content))
-    check('English welcome note contains no Han text', !/\p{Script=Han}/u.test(content))
+    check('English welcome note contains no Han text except the product name', !/\p{Script=Han}/u.test(content.replaceAll(productName, '')))
     check('English welcome note documents Windows shortcuts only', /Ctrl \+ K/u.test(content) && !/[⌘]|\b(?:Command|Cmd|macOS)\b/u.test(content))
   }
 

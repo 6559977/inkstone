@@ -870,7 +870,7 @@ export const EN_US_MESSAGES = {
     "settings.show_outline_by_default": "Show outline by default",
     "settings.show_toolbar": "Show toolbar",
     "settings.login_background": "Sign-in background",
-    "settings.login_background_hint": "Anyone who opens the sign-in page can see this image. Use JPG, PNG, or WebP up to 5 MB.",
+    "settings.login_background_hint": "Anyone who opens the sign-in page can see this image. Use JPG, PNG, or WebP up to 5 MB. We recommend a 1920 × 1080 pixel (16:9) landscape image. The sides may be cropped on phones.",
     "settings.upload_login_background": "Upload background",
     "settings.restore_login_background": "Restore seaside background",
     "settings.login_background_saved": "Sign-in background updated.",
@@ -1206,7 +1206,6 @@ Organize notes on the left. Choose live preview to edit content in place, split 
 - [ ] Click the title above this note and give it a name different from the body
 - [ ] Create a subfolder, then drag it into another folder or sibling position
 - [ ] Alt-click another note, or choose **Open to side**, to work with two notes at once
-- [ ] Install 万象笔记 as an offline-capable PWA under **Settings → About**
 - [ ] Open **Settings → MCP** to review private AI connections and permissions
 - [ ] Add a backup target under **Settings → Backup**
 - [ ] Create a password-protected share for a note
@@ -1369,7 +1368,7 @@ console.log(\`Hello, \${name}!\`)
 
 Changes save automatically and sync to your other devices. You can keep editing offline, and queued writes replay in order after reconnection. Everyday actions appear locally first and roll back only if background persistence fails; stale sync responses cannot overwrite newer local state.
 
-Install the PWA under **Settings → About**. Application updates wait for confirmation and flush pending note writes before refreshing; only the owner receives deployment-version reminders. Existing databases upgrade through versioned, idempotent migrations, but keep a current backup before updating a self-hosted deployment.
+Existing databases upgrade through versioned, idempotent migrations. Keep a current backup before updating a self-hosted deployment.
 
 Add several WebDAV/S3 destinations and a schedule under **Settings → Backup**. Import or export \`.md\`, \`.zip\`, and complete JSON archives under **Settings → Data**.
 
