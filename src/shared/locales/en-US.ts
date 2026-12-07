@@ -760,7 +760,7 @@ export const EN_US_MESSAGES = {
     "settings.mcp_endpoint": "Remote MCP endpoint",
     "settings.mcp_endpoint_desc": "Streamable HTTP with OAuth 2.1 (PKCE, protected-resource discovery, dynamic client registration, refresh tokens) for full MCP clients, plus revocable static API keys (Bearer tokens) for small generic clients.",
     "settings.mcp_generic_client": "Generic / unnamed client (API key)",
-    "settings.mcp_generic_client_snippet": "# Any small or unnamed MCP client / script / SDK (create an API key in the section above first)\nclaude mcp add-json inkstone '{bearerJson}'\n\n# Or set the Authorization header directly in any MCP SDK: { \"Authorization\": \"Bearer ink_...\" }\n# Quick endpoint check with curl:\ncurl -X POST \"{endpoint}\" \\\n  -H \"Authorization: Bearer <API_KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1.0\"}}}'",
+    "settings.mcp_generic_client_snippet": "# Any small or unnamed MCP client / script / SDK (create an API key in the section above first)\nclaude mcp add-json wiki '{bearerJson}'\n\n# Or set the Authorization header directly in any MCP SDK: { \"Authorization\": \"Bearer ink_...\" }\n# Quick endpoint check with curl:\ncurl -X POST \"{endpoint}\" \\\n  -H \"Authorization: Bearer <API_KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1.0\"}}}'",
     "settings.mcp_grant_revoked": "Client access revoked",
     "settings.mcp_granted_at": "authorized {time}",
     "settings.mcp_intro": "Let Codex, Claude Code, Hermes, OpenClaw, and other standard MCP clients search, cite, read, and—with explicit permission—safely edit your notes.",
@@ -1180,7 +1180,7 @@ export const EN_US_MESSAGES = {
     "workspace.will_appear_here": "will appear here.",
     "seed.welcome_note": `---
 title: Welcome to 万象笔记
-tags: [getting-started, Inkstone]
+tags: [getting-started, Wiki]
 aliases:
   - User guide
 ---

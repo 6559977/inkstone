@@ -1,6 +1,6 @@
-# Contributing to Inkstone
+# Contributing to Wiki
 
-Thank you for helping improve Inkstone.
+Thank you for helping improve Wiki.
 
 ## Before opening a change
 

@@ -28,7 +28,7 @@ database_name = "inkstone-db"
 
 [[r2_buckets]]
 binding = "FILES"
-bucket_name = "inkstone-files"
+bucket_name = "wiki-files"
 
 [[kv_namespaces]]
 binding = "OAUTH_KV"

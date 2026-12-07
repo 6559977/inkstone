@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./public/inkstone-logo.svg" width="112" height="112" alt="Inkstone 项目 Logo" />
+  <img src="./public/inkstone-logo.svg" width="112" height="112" alt="Wiki 项目 Logo" />
 </p>
 
-<h1 align="center">Inkstone</h1>
+<h1 align="center">Wiki</h1>
 
 <p align="center">
   一套用于写作、整理、同步和备份个人知识的自托管 Markdown 笔记应用。
@@ -17,7 +17,7 @@
 
 ## 项目简介
 
-Inkstone 是运行在 Cloudflare Workers 上的浏览器笔记本。笔记始终是普通 Markdown 文本；在此基础上，应用提供专注写作、实时预览、关键词与可选语义搜索、双链导航、离线编辑、多设备同步、私有 AI 接入、公开分享和异地备份。
+Wiki 是运行在 Cloudflare Workers 上的浏览器笔记本。笔记始终是普通 Markdown 文本；在此基础上，应用提供专注写作、实时预览、关键词与可选语义搜索、双链导航、离线编辑、多设备同步、私有 AI 接入、公开分享和异地备份。
 
 它是一套需要自行部署的完整应用，数据库、附件和运行环境都由部署者掌控。
 
@@ -53,7 +53,7 @@ Inkstone 是运行在 Cloudflare Workers 上的浏览器笔记本。笔记始终
 
 ## 部署教程
 
-1. Fork Inkstone 仓库到自己的 GitHub 账号
+1. Fork Wiki 仓库到自己的 GitHub 账号
 2. 进入 [Cloudflare Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages/create)
 3. 选择 Continue with GitHub 并选择你的仓库
 4. 使用 R2 时，构建命令填 `npm run build`，部署命令填 `npm run deploy`
@@ -107,4 +107,4 @@ tests/        跨模块回归测试
 
 ## 许可证
 
-Inkstone 使用 [GNU Lesser General Public License v3.0 only](./LICENSE)，SPDX 标识为 `LGPL-3.0-only`。
+Wiki 使用 [GNU Lesser General Public License v3.0 only](./LICENSE)，SPDX 标识为 `LGPL-3.0-only`。

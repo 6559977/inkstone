@@ -192,7 +192,7 @@ export function TotpSettings() {
       ...recoveryCodes,
       '',
     ].join('\n')
-    downloadTextFile('inkstone-recovery-codes.txt', content, 'text/plain;charset=utf-8')
+    downloadTextFile('wiki-recovery-codes.txt', content, 'text/plain;charset=utf-8')
   }
 
   if (loading && !status) {

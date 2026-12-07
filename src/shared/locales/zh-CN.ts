@@ -761,7 +761,7 @@ export const ZH_CN_MESSAGES = {
     "settings.mcp_endpoint": "远程 MCP 端点",
     "settings.mcp_endpoint_desc": "采用 Streamable HTTP 与 OAuth 2.1（PKCE、受保护资源发现、动态客户端注册、刷新令牌）供完整 MCP 客户端使用，同时提供可撤销的静态 API 密钥（Bearer 令牌）供小型通用客户端使用。",
     "settings.mcp_generic_client": "通用 / 无名客户端（API 密钥）",
-    "settings.mcp_generic_client_snippet": "# 任意小型或无名 MCP 客户端 / 脚本 / SDK（先在上方“API 密钥”处创建一个密钥）\nclaude mcp add-json inkstone '{bearerJson}'\n\n# 或直接在任意 MCP SDK 中设置请求头：{ \"Authorization\": \"Bearer ink_...\" }\n# 用 curl 快速验证端点：\ncurl -X POST \"{endpoint}\" \\\n  -H \"Authorization: Bearer <API_KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1.0\"}}}'",
+    "settings.mcp_generic_client_snippet": "# 任意小型或无名 MCP 客户端 / 脚本 / SDK（先在上方“API 密钥”处创建一个密钥）\nclaude mcp add-json wiki '{bearerJson}'\n\n# 或直接在任意 MCP SDK 中设置请求头：{ \"Authorization\": \"Bearer ink_...\" }\n# 用 curl 快速验证端点：\ncurl -X POST \"{endpoint}\" \\\n  -H \"Authorization: Bearer <API_KEY>\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Accept: application/json, text/event-stream\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"curl\",\"version\":\"1.0\"}}}'",
     "settings.mcp_grant_revoked": "已撤销客户端访问权",
     "settings.mcp_granted_at": "授权于 {time}",
     "settings.mcp_intro": "让 Codex、Claude Code、Hermes、OpenClaw 以及其他标准 MCP 客户端搜索、引用、读取笔记，并在明确授权后安全编辑笔记。",
@@ -1181,7 +1181,7 @@ export const ZH_CN_MESSAGES = {
     "workspace.will_appear_here": "就会出现在这里。",
     "seed.welcome_note": `---
 title: 欢迎使用 万象笔记
-tags: [入门, Inkstone]
+tags: [入门, Wiki]
 aliases:
   - 使用指南
 ---

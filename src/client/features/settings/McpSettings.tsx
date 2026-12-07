@@ -628,22 +628,22 @@ function clientSnippets(info: McpSettingsInfo): Array<{ id: string; name: string
     {
       id: 'codex',
       name: 'Codex',
-      value: `codex mcp add inkstone --url "${endpoint}"`,
+      value: `codex mcp add wiki --url "${endpoint}"`,
     },
     {
       id: 'claude-code',
       name: 'Claude Code',
-      value: `claude mcp add-json inkstone '${claudeJson}' --scope user\nclaude mcp login inkstone`,
+      value: `claude mcp add-json wiki '${claudeJson}' --scope user\nclaude mcp login wiki`,
     },
     {
       id: 'hermes',
       name: 'Hermes Agent',
-      value: `hermes mcp add inkstone --url "${endpoint}" --auth oauth\nhermes mcp login inkstone`,
+      value: `hermes mcp add wiki --url "${endpoint}" --auth oauth\nhermes mcp login wiki`,
     },
     {
       id: 'openclaw',
       name: 'OpenClaw',
-      value: `openclaw mcp add inkstone --url "${endpoint}" --transport streamable-http --auth oauth --oauth-scope "${scopeText}"\nopenclaw mcp login inkstone`,
+      value: `openclaw mcp add wiki --url "${endpoint}" --transport streamable-http --auth oauth --oauth-scope "${scopeText}"\nopenclaw mcp login wiki`,
     },
     {
       id: 'generic',
