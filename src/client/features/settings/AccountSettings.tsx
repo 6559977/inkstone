@@ -113,7 +113,7 @@ function ProfileSection() {
               {user.role === 'owner' && <Badge tone="accent">{t('common.owner')}</Badge>}
             </div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-[var(--text-tertiary)]">
-              <UserRound size={11} />@{user.username}
+              <UserRound size={11} />@{user.username.replace(/^[a-z]/, (initial) => initial.toUpperCase())}
             </div>
             <p className="mt-1 text-[10.5px] text-[var(--text-quaternary)]">
               {t('settings.username_is_sign_in_id')}

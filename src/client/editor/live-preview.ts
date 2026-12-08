@@ -118,7 +118,7 @@ interface LiveState {
     revision: number;
 }
 
-function decorate(state: EditorState, live: LiveState, title: string): DecorationSet {
+function decorate(state: EditorState, live: LiveState, title: string, attachmentsOnly: boolean): DecorationSet {
     if (searchPanelOpen(state)) return Decoration.none;
     const ranges: Range<Decoration>[] = [];
     const source = state.doc.toString();
@@ -126,6 +126,7 @@ function decorate(state: EditorState, live: LiveState, title: string): Decoratio
         if (block.startLine >= state.doc.lines || block.endLine <= block.startLine) continue;
         const from = state.doc.line(block.startLine + 1).from;
         const to = state.doc.line(Math.min(block.endLine, state.doc.lines)).to;
+        if (attachmentsOnly && !isStandaloneAttachment(source.slice(from, to).trim())) continue;
         const active = state.selection.ranges.some((range) =>
             (live.focused || !range.empty) && range.from <= to && range.to >= from);
         if (active || from === to || block.html.startsWith('<div class="table-wrap"')) continue;
@@ -134,13 +135,18 @@ function decorate(state: EditorState, live: LiveState, title: string): Decoratio
     return Decoration.set(ranges, true);
 }
 
+function isStandaloneAttachment(source: string): boolean {
+    const match = /^(!?)\[((?:\\.|[^\\\]\r\n])*)\]\(<?\/api\/files\/[0-9a-hjkmnp-tv-z]{26}>?\)$/.exec(source);
+    return Boolean(match && (match[1] === '!' || /\.pdf$/i.test(match[2] ?? '')));
+}
+
 /** Decorations change presentation only; all editing, undo, search and saving use Markdown. */
-export function livePreview(onHeadings: (headings: Heading[]) => void, getTitle: () => string = () => ''): Extension {
+export function livePreview(onHeadings: (headings: Heading[]) => void, getTitle: () => string = () => '', attachmentsOnly = false): Extension {
     const field = StateField.define<LiveState>({
         create(state) {
             const result = renderMarkdownBlocks(state.doc.toString());
             const value: LiveState = { ...result, decorations: Decoration.none, focused: false, revision: 0 };
-            value.decorations = decorate(state, value, getTitle());
+            value.decorations = decorate(state, value, getTitle(), attachmentsOnly);
             return value;
         },
         update(value, tr) {
@@ -162,7 +168,7 @@ export function livePreview(onHeadings: (headings: Heading[]) => void, getTitle:
             }) : value.blocks;
             const next = { ...value, blocks: mapped, ...(refreshed ? renderMarkdownBlocks(tr.state.doc.toString()) : {}),
                 focused: focused ? focused.value : value.focused, revision: value.revision + (refreshed?.value ? 1 : 0) };
-            next.decorations = decorate(tr.state, next, getTitle());
+            next.decorations = decorate(tr.state, next, getTitle(), attachmentsOnly);
             return next;
         },
         provide: (field) => EditorView.decorations.from(field, (value) => value.decorations),
