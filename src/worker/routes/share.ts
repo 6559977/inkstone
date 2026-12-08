@@ -33,6 +33,8 @@ interface ShareRow {
   user_id: string
   password_hash: string | null
   expires_at: number | null
+  allow_copy: number
+  allow_download: number
   views: number
   created_at: number
 }
@@ -43,6 +45,8 @@ function toShareInfo(row: ShareRow, origin: string): ShareInfo {
     noteId: row.note_id,
     url: `${origin}/s/${row.slug}`,
     hasPassword: Boolean(row.password_hash),
+    allowCopy: row.allow_copy !== 0,
+    allowDownload: row.allow_download !== 0,
     expiresAt: row.expires_at,
     views: row.views,
     createdAt: row.created_at,
@@ -54,7 +58,7 @@ shareManageRoutes.use('*', requireAuth)
 
 shareManageRoutes.get('/', async (c) => {
   const rows = await c.env.DB.prepare(
-    `SELECT s.slug, s.note_id, s.user_id, s.password_hash, s.expires_at, s.views, s.created_at,
+    `SELECT s.slug, s.note_id, s.user_id, s.password_hash, s.expires_at, s.views, s.created_at, s.allow_copy, s.allow_download,
             n.title AS note_title, n.deleted_at
        FROM shares s JOIN notes n ON n.id = s.note_id AND n.user_id = s.user_id
       WHERE s.user_id = ?1
@@ -82,7 +86,7 @@ shareManageRoutes.get('/:noteId', async (c) => {
 shareManageRoutes.post('/:noteId', async (c) => {
   const userId = c.get('userId')
   const noteId = c.req.param('noteId')
-  const body = await readJson<{ password?: string | null; expiresIn?: number | null }>(c, JSON_BODY_LIMITS.small)
+  const body = await readJson<{ password?: string | null; expiresIn?: number | null; allowCopy?: boolean; allowDownload?: boolean }>(c, JSON_BODY_LIMITS.small)
 
   const note = await c.env.DB.prepare(
     `SELECT id FROM notes WHERE id = ?1 AND user_id = ?2 AND deleted_at IS NULL`,
@@ -108,6 +112,9 @@ shareManageRoutes.post('/:noteId', async (c) => {
   ) {
     throw ApiError.badRequest('expiresIn must be a non-negative number or null')
   }
+  if ([body.allowCopy, body.allowDownload].some((value) => value !== undefined && typeof value !== 'boolean')) {
+    throw ApiError.badRequest('Share permissions must be boolean')
+  }
   const expiresAt =
     typeof body.expiresIn === 'number' && body.expiresIn > 0
         ? Date.now() + Math.min(body.expiresIn, 365 * 24 * 60 * 60 * 1000)
@@ -122,11 +129,13 @@ shareManageRoutes.post('/:noteId', async (c) => {
         : null
 
   const written = await c.env.DB.prepare(
-    `INSERT INTO shares (slug, note_id, user_id, password_hash, expires_at, views, created_at)
-     VALUES (?1, ?2, ?3, ?4, ?5, 0, ?6)
+    `INSERT INTO shares (slug, note_id, user_id, password_hash, expires_at, views, created_at, allow_copy, allow_download)
+     VALUES (?1, ?2, ?3, ?4, ?5, 0, ?6, COALESCE(?9, 1), COALESCE(?10, 1))
      ON CONFLICT(note_id) DO UPDATE SET
        password_hash = CASE WHEN ?7 = 1 THEN excluded.password_hash ELSE shares.password_hash END,
-       expires_at = CASE WHEN ?8 = 1 THEN excluded.expires_at ELSE shares.expires_at END
+       expires_at = CASE WHEN ?8 = 1 THEN excluded.expires_at ELSE shares.expires_at END,
+       allow_copy = COALESCE(?9, shares.allow_copy),
+       allow_download = COALESCE(?10, shares.allow_download)
      WHERE shares.user_id = excluded.user_id`,
   )
     .bind(
@@ -138,6 +147,8 @@ shareManageRoutes.post('/:noteId', async (c) => {
       Date.now(),
       replacePassword ? 1 : 0,
       body.expiresIn !== undefined ? 1 : 0,
+      body.allowCopy === undefined ? null : Number(body.allowCopy),
+      body.allowDownload === undefined ? null : Number(body.allowDownload),
     )
     .run()
   if (!written.meta.changes) throw new ApiError(409, 'conflict', 'Share state changed. Refresh and try again')
@@ -255,7 +266,7 @@ shareRoutes.post('/:slug', async (c) => {
     updatedAt: note.updated_at,
     author: { name: note.name, avatarUrl: note.avatar_url },
     site: { name: c.env.APP_NAME || APP_DISPLAY_NAME },
-    share: { slug },
+    share: { slug, allowCopy: share.allow_copy !== 0, allowDownload: share.allow_download !== 0 },
   }
   return c.json(body_)
 })

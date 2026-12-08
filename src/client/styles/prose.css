@@ -58,6 +58,13 @@
   line-height: 1.75;
   letter-spacing: 0;
 }
+.ink-share-prose[data-copy-disabled] {
+  user-select: none;
+}
+.ink-share-prose[data-copy-disabled] [data-copy] {
+  display: none;
+}
+
 .ink-prose.ink-share-prose .table-wrap {
   margin-block: 1.15em;
   border-color: var(--border-default);

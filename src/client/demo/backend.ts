@@ -805,6 +805,9 @@ export function createDemoBackend(): DemoBackend {
     ) {
       return apiError(400, 'bad_request', 'expiresIn must be a non-negative number or null')
     }
+    if ([body.allowCopy, body.allowDownload].some((value) => value !== undefined && typeof value !== 'boolean')) {
+      return apiError(400, 'bad_request', 'Share permissions must be boolean')
+    }
     const existing = state.shares.get(noteId)
     let expiresAt = existing?.info.expiresAt ?? null
     if (body.expiresIn !== undefined) {
@@ -826,6 +829,8 @@ export function createDemoBackend(): DemoBackend {
       noteId,
       url: '',
       hasPassword: Boolean(password),
+      allowCopy: typeof body.allowCopy === 'boolean' ? body.allowCopy : existing?.info.allowCopy ?? true,
+      allowDownload: typeof body.allowDownload === 'boolean' ? body.allowDownload : existing?.info.allowDownload ?? true,
       expiresAt,
       views: existing?.info.views ?? 0,
       createdAt: existing?.info.createdAt ?? Date.now(),
@@ -856,7 +861,7 @@ export function createDemoBackend(): DemoBackend {
       createdAt: note.createdAt,
       author: { name: state.user.name, avatarUrl: state.user.avatarUrl },
       site: { name: APP_DISPLAY_NAME },
-      share: { slug: share.info.slug },
+      share: { slug: share.info.slug, allowCopy: share.info.allowCopy, allowDownload: share.info.allowDownload },
     }
     return c.json(response)
   })

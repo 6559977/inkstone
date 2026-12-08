@@ -742,7 +742,24 @@
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface);
 }
-.ink-prose .editor-pdf-name {
+.editor-pdf-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.editor-pdf-type {
+  flex: none;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+  font: 700 10px/1.2 system-ui, sans-serif;
+}
+.ink-prose .editor-pdf-header a.editor-pdf-name:not(.heading-anchor):not(.wikilink) {
+  color: var(--text-primary);
+  text-decoration: none;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
@@ -750,6 +767,9 @@
   white-space: nowrap;
   font-size: .86em;
   font-weight: 600;
+}
+.ink-prose .editor-pdf-header a.editor-pdf-name:not(.heading-anchor):not(.wikilink):hover {
+  color: var(--accent);
 }
 .editor-pdf-tools { flex-wrap: wrap; font-size: 12px; }
 .editor-pdf-tools button,

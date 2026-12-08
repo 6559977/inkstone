@@ -150,10 +150,10 @@ function setupReader(pdf: PDFDocumentProxy, card: HTMLElement, tools: HTMLElemen
 
 export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () => {}): () => void {
   const cleanups: Array<() => void> = []
-  for (const link of host.querySelectorAll<HTMLAnchorElement>('a[href^="/api/files/"]')) {
-    const href = link.getAttribute('href')
+  for (const link of host.querySelectorAll<HTMLAnchorElement>('a[href^="/api/files/"], a[data-share-pdf]')) {
+    const href = link.getAttribute('href') ?? link.dataset.sharePdf
     const filename = link.textContent?.trim()
-    if (!href || !/^\/api\/files\/[0-9a-hjkmnp-tv-z]{26}$/.test(href) || !filename || !/\.pdf$/i.test(filename)) continue
+    if (!href || !/^\/api\/files\/[0-9a-hjkmnp-tv-z]{26}(?:\?share=[0-9a-hjkmnp-tv-z]{20})?$/i.test(href) || !filename || !/\.pdf$/i.test(filename)) continue
 
     const card = element('span', 'editor-pdf-card')
     card.dataset.pdfAttachment = ''
@@ -163,7 +163,12 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
     status.textContent = t('common.loading')
     link.before(card)
     link.classList.add('editor-pdf-name')
-    header.append(link, tools)
+    const title = element('span', 'editor-pdf-title')
+    const type = element('span', 'editor-pdf-type')
+    type.textContent = 'PDF'
+    type.setAttribute('aria-hidden', 'true')
+    title.append(type, link)
+    header.append(title, tools)
     card.append(header, status)
     onResize()
 

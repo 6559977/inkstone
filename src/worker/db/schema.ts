@@ -537,6 +537,16 @@ const SCHEMA_MIGRATIONS: readonly SchemaMigration[] = [
     version: 13,
     statements: [BACKUP_ARCHIVES_TABLE, BACKUP_ARCHIVES_INDEX],
   },
+  {
+    version: 14,
+    skipIfColumnExists: { table: 'shares', column: 'allow_copy' },
+    statements: ['ALTER TABLE shares ADD COLUMN allow_copy INTEGER NOT NULL DEFAULT 1'],
+  },
+  {
+    version: 15,
+    skipIfColumnExists: { table: 'shares', column: 'allow_download' },
+    statements: ['ALTER TABLE shares ADD COLUMN allow_download INTEGER NOT NULL DEFAULT 1'],
+  },
 ]
 
 const FTS_STATEMENT = `CREATE VIRTUAL TABLE IF NOT EXISTS notes_fts USING fts5(
@@ -572,7 +582,7 @@ const REQUIRED_COLUMNS: Readonly<Record<string, readonly string[]>> = {
   backup_targets: ['id', 'user_id', 'type', 'name', 'enabled', 'config', 'secret', 'last_run_at', 'last_status', 'last_error', 'created_at', 'updated_at'],
   backup_archives: ['user_id', 'target_id', 'destination', 'archive_path', 'created_at'],
   backup_runs: ['id', 'user_id', 'trigger', 'status', 'started_at', 'finished_at', 'note_count', 'file_count', 'bytes', 'detail'],
-  shares: ['slug', 'note_id', 'user_id', 'password_hash', 'expires_at', 'views', 'created_at'],
+  shares: ['slug', 'note_id', 'user_id', 'password_hash', 'expires_at', 'views', 'created_at', 'allow_copy', 'allow_download'],
   share_asset_sessions: ['id', 'slug', 'password_hash', 'expires_at', 'created_at'],
   changes: ['seq', 'user_id', 'entity', 'entity_id', 'op', 'at'],
   sessions: ['id', 'user_id', 'expires_at', 'created_at'],

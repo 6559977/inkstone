@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, ExternalLink, Eye, Globe, Link2, Lock, Trash2 } from 'lucide-react';
+import { Check, Copy, Download, ExternalLink, Eye, Globe, Link2, Lock, TextCursor, Trash2 } from 'lucide-react';
 import { LIMITS } from '@shared/constants';
 import type { NoteSummary, ShareInfo } from '@shared/types';
 import { api, ApiError } from '../../lib/api';
@@ -37,6 +37,8 @@ export function SharePanel({ onClose, targetNote, onChanged }: {
     const [reload, setReload] = useState(0);
     const [password, setPassword] = useState('');
     const [usePassword, setUsePassword] = useState(false);
+    const [allowCopy, setAllowCopy] = useState(true);
+    const [allowDownload, setAllowDownload] = useState(true);
     const [expiry, setExpiry] = useState('0');
     const [busy, setBusy] = useState<'save' | 'revoke' | null>(null);
     const [copied, setCopied] = useState(false);
@@ -73,6 +75,8 @@ export function SharePanel({ onClose, targetNote, onChanged }: {
                 return;
             setShare(res.share);
             setUsePassword(Boolean(res.share?.hasPassword));
+            setAllowCopy(res.share?.allowCopy ?? true);
+            setAllowDownload(res.share?.allowDownload ?? true);
             setExpiry(res.share?.expiresAt ? KEEP_CURRENT_EXPIRY : '0');
         })
             .catch((error) => {
@@ -114,6 +118,8 @@ export function SharePanel({ onClose, targetNote, onChanged }: {
             const res = await api.share.create(noteId, {
                 password: usePassword ? password || undefined : null,
                 expiresIn: expiresInForSelection(expiry),
+                allowCopy,
+                allowDownload,
             });
             if (mutationEpoch.current !== epoch || noteIdRef.current !== noteId)
                 return;
@@ -160,6 +166,8 @@ export function SharePanel({ onClose, targetNote, onChanged }: {
             if (mutationEpoch.current !== epoch || noteIdRef.current !== noteId || !ok)
                 return;
             setShare(null);
+            setAllowCopy(true);
+            setAllowDownload(true);
             setUsePassword(false);
             setExpiry('0');
             await api.share.remove(noteId);
@@ -253,6 +261,23 @@ export function SharePanel({ onClose, targetNote, onChanged }: {
           {usePassword && (<Field label={t("share.passcode")} hint={share?.hasPassword ? t("share.leave_blank_to_keep_the_current_passcode") : undefined}>
               <Input type="password" value={password} disabled={busy !== null} maxLength={LIMITS.passwordMaxLength} onChange={(e) => setPassword(e.target.value)} placeholder={share?.hasPassword ? t("share.unchanged") : t("share.set_a_passcode")} autoComplete="new-password"/>
             </Field>)}
+
+          <fieldset className="min-w-0">
+            <legend className="mb-2 text-[13px] font-semibold text-[var(--text-primary)]">{t("share.visitor_permissions")}</legend>
+            <div className="divide-y divide-[var(--border-subtle)] rounded-[var(--r-lg)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <div className="flex items-center gap-3 px-3 py-3">
+                <TextCursor size={16} className="shrink-0 text-[var(--text-secondary)]" aria-hidden="true"/>
+                <span className="min-w-0 flex-1 text-[13px] font-medium">{t("share.allow_copy")}</span>
+                <Switch checked={allowCopy} disabled={busy !== null} onChange={setAllowCopy} label={t("share.allow_copy")}/>
+              </div>
+              <div className="flex items-center gap-3 px-3 py-3">
+                <Download size={16} className="shrink-0 text-[var(--text-secondary)]" aria-hidden="true"/>
+                <span className="min-w-0 flex-1 text-[13px] font-medium">{t("share.allow_download")}</span>
+                <Switch checked={allowDownload} disabled={busy !== null} onChange={setAllowDownload} label={t("share.allow_download")}/>
+              </div>
+            </div>
+            <p className="mt-2 text-[11.5px] leading-relaxed text-[var(--text-secondary)]">{t("share.visitor_permissions_hint")}</p>
+          </fieldset>
 
           <Field label={t("share.expiration")}>
             <Segmented value={expiry} disabled={busy !== null} onChange={setExpiry} options={[

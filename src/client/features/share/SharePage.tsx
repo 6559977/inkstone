@@ -90,7 +90,7 @@ export function SharePage({ slug }: {
         const result = renderMarkdown(note.content);
         return {
             ...result,
-            html: addShareAccess(result.html, note.share.slug),
+            html: addShareAccess(result.html, note.share),
         };
     }, [note, locale]);
     const htmlObj = useMemo(() => ({ __html: rendered?.html ?? '' }), [rendered]);
@@ -117,6 +117,20 @@ export function SharePage({ slug }: {
             window.clearTimeout(timer);
         copyResetTimersRef.current.clear();
     }, []);
+    useEffect(() => {
+        const host = hostRef.current;
+        if (!host || !Array.from(host.querySelectorAll('a[href^="/api/files/"], a[data-share-pdf]')).some((link) => /\.pdf$/i.test(link.textContent?.trim() ?? '')))
+            return;
+        let active = true;
+        let dispose: (() => void) | undefined;
+        void import('../../editor/pdf-preview').then(({ mountPdfPreviews }) => {
+            if (active) dispose = mountPdfPreviews(host);
+        }).catch(() => {});
+        return () => {
+            active = false;
+            dispose?.();
+        };
+    }, [rendered]);
     const onContentClick = (event: React.MouseEvent) => {
         const target = event.target as HTMLElement;
         const mermaidRetry = target.closest<HTMLElement>('[data-mermaid-retry]');
@@ -133,7 +147,7 @@ export function SharePage({ slug }: {
             return;
         }
         const copyButton = target.closest<HTMLElement>('[data-copy]');
-        if (copyButton) {
+        if (copyButton && note?.share.allowCopy !== false) {
             const code = copyButton.closest('.code-block')?.querySelector('pre')?.textContent ?? '';
             if (!navigator.clipboard?.writeText) {
                 toast({ title: t("preview.could_not_copy"), tone: 'danger' });
@@ -241,7 +255,15 @@ export function SharePage({ slug }: {
               </div>
             </header>
 
-            <div ref={hostRef} onClick={onContentClick} onKeyDown={onContentKeyDown} className="ink-prose ink-share-prose" dangerouslySetInnerHTML={htmlObj}/>
+            <div
+              ref={hostRef}
+              onClick={onContentClick}
+              onKeyDown={onContentKeyDown}
+              onCopy={note.share.allowCopy === false ? (event) => event.preventDefault() : undefined}
+              className="ink-prose ink-share-prose"
+              data-copy-disabled={note.share.allowCopy === false ? '' : undefined}
+              dangerouslySetInnerHTML={htmlObj}
+            />
 
             <footer className="mt-12 border-t border-[var(--border-subtle)] pt-5 text-center">
               <a href="/" className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--text-quaternary)] transition-colors hover:text-[var(--accent)]">
@@ -251,7 +273,7 @@ export function SharePage({ slug }: {
       </main>
     </div>);
 }
-function addShareAccess(html: string, slug: string): string {
+function addShareAccess(html: string, { slug, allowDownload }: PublicNote['share']): string {
     const template = document.createElement('template');
     template.innerHTML = html;
     for (const embed of template.content.querySelectorAll<HTMLElement>('.note-embed[data-embed-target]')) {
@@ -281,7 +303,13 @@ function addShareAccess(html: string, slug: string): string {
                 continue;
             }
             url.searchParams.set('share', slug);
-            element.setAttribute(attr, `${url.pathname}${url.search}`);
+            const href = `${url.pathname}${url.search}`;
+            if (element instanceof HTMLAnchorElement && allowDownload === false) {
+                if (/\.pdf$/i.test(element.textContent?.trim() ?? '')) element.dataset.sharePdf = href;
+                element.removeAttribute('href');
+            } else {
+                element.setAttribute(attr, href);
+            }
         }
         catch {
         }

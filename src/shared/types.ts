@@ -466,6 +466,8 @@ export interface ShareInfo {
   noteId: string
   url: string
   hasPassword: boolean
+  allowCopy: boolean
+  allowDownload: boolean
   expiresAt: number | null
   views: number
   createdAt: number
@@ -483,7 +485,7 @@ export interface PublicNote {
   createdAt: number
   author: { name: string; avatarUrl: string }
   site: { name: string }
-  share: { slug: string }
+  share: Pick<ShareInfo, 'slug' | 'allowCopy' | 'allowDownload'>
 }
 
 
