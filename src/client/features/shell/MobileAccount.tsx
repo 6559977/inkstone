@@ -25,7 +25,7 @@ export function MobileAccount() {
         <h1 className="py-2 text-xl font-semibold">{t('mobile.account')}</h1>
         {user && <div className="flex items-center gap-4 py-6">
             <Avatar src={user.avatarUrl} name={user.name || user.username} size={56}/>
-            <div className="min-w-0"><p className="truncate text-lg font-semibold">{user.name || user.username}</p><p className="truncate text-sm text-[var(--text-tertiary)]">@{user.username}</p></div>
+            <div className="min-w-0"><p className="truncate text-lg font-semibold">{user.name || user.username}</p><p className="truncate text-sm text-[var(--text-tertiary)]">@{user.username.replace(/^[a-z]/, (initial) => initial.toUpperCase())}</p></div>
         </div>}
         <div className="shrink-0 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-base)]">
             {SECTIONS.map((item) => <button key={item.id} type="button" onClick={() => { warmSettingsSection(item.id); setSection(item.id); }} className="flex min-h-14 w-full items-center gap-3 px-4 text-left text-sm active:bg-[var(--bg-active)]"><span aria-hidden="true" className="text-[var(--accent)]">{item.icon}</span><span className="flex-1">{item.label()}</span><ChevronRight size={16} aria-hidden="true" className="text-[var(--text-tertiary)]"/></button>)}

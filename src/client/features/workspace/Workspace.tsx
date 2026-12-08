@@ -375,8 +375,8 @@ export function Workspace({ onMobileBack, pane = 'active', grouped = false, }: {
         if (grouped && pane !== 'active' && !paneActive)
             activateWorkspacePane(pane);
     };
-    return (<div role={grouped ? 'region' : undefined} aria-label={grouped ? (pane === 'secondary' ? t("workspace.right_note_pane") : t("workspace.left_note_pane")) : undefined} data-workspace-pane={grouped ? pane : undefined} onPointerDownCapture={activatePane} onFocusCapture={activatePane} className={cn('flex h-full min-h-0 flex-col bg-[var(--bg-editor)]', grouped && paneActive && 'shadow-[inset_0_2px_0_var(--accent)]')}>
-      <header className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--border-subtle)] px-3">
+    return (<div role={grouped ? 'region' : undefined} aria-label={grouped ? (pane === 'secondary' ? t("workspace.right_note_pane") : t("workspace.left_note_pane")) : undefined} data-workspace-pane={grouped ? pane : undefined} onPointerDownCapture={activatePane} onFocusCapture={activatePane} className={cn('flex h-full min-h-0 flex-col bg-[var(--bg-editor)]', isMobile && 'mobile-note-workspace', grouped && paneActive && 'shadow-[inset_0_2px_0_var(--accent)]')}>
+      <header className="note-workspace-header flex h-11 shrink-0 items-center gap-2 border-b border-[var(--border-subtle)] px-3">
         {isMobile && onMobileBack && (<Tooltip label={t("workspace.back_to_notes")} side="right">
             <IconButton label={t("workspace.back_to_notes")} size="sm" onClick={onMobileBack}>
               <ArrowLeft size={16}/>
@@ -416,7 +416,7 @@ export function Workspace({ onMobileBack, pane = 'active', grouped = false, }: {
             onClick={() => void updateSettings({ editor: { livePreview: !livePreviewEnabled } })}
             className="mr-1 inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md px-1.5 text-[11px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:h-7"
           >
-            <span>{t("workspace.live_preview")}</span>
+            <span className="live-preview-label">{t("workspace.live_preview")}</span>
             <span aria-hidden="true" className={cn('relative h-3.5 w-6 shrink-0 rounded-full transition-colors', livePreviewEnabled ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]')}>
               <span className={cn('absolute left-0.5 top-0.5 size-2.5 rounded-full bg-white transition-transform', livePreviewEnabled && 'translate-x-2.5')}/>
             </span>
@@ -538,11 +538,11 @@ export function Workspace({ onMobileBack, pane = 'active', grouped = false, }: {
         <span className={cn('hidden', grouped ? '2xl:inline' : 'lg:inline')}>{t("common.created")}{fullTime(note.createdAt)}</span>
       </footer>
 
-      <input ref={fileInputRef} type="file" accept="image/*" multiple hidden onChange={async (event) => {
+      <input ref={fileInputRef} type="file" accept="image/*,application/pdf,.pdf" multiple hidden onChange={async (event) => {
             const files = [...(event.target.files ?? [])];
             event.target.value = '';
             if (view && files.length)
-                await insertFiles(view, files, handlers);
+                await insertFiles(view, files, handlers, true);
         }}/>
     </div>);
 }

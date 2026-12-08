@@ -1113,7 +1113,7 @@ export const ZH_CN_MESSAGES = {
     "workspace.back_to_notes": "返回笔记列表",
     "workspace.block_id": "块 ID",
     "workspace.paragraph": "正文",
-    "workspace.upload_image": "上传图片",
+    "workspace.upload_image": "上传图片或 PDF",
     "workspace.block_math": "块级公式",
     "workspace.front_matter": "笔记属性（YAML）",
     "workspace.hidden_comment": "隐藏注释",

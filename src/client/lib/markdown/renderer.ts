@@ -71,6 +71,26 @@ md.use(taskLists, { enabled: true, label: false })
     }),
 });
 
+md.block.ruler.before('list', 'copied_bullets', (state, startLine, endLine, silent) => {
+    const isBulletLine = (line: number) => state.sCount[line] === 0 && /^\u2022(?:\s|$)/.test(blockLine(state, line));
+    if (!isBulletLine(startLine)) return false;
+    if (silent) return true;
+
+    let nextLine = startLine + 1;
+    while (nextLine < endLine && isBulletLine(nextLine)) nextLine++;
+
+    // Keep copied bullets as text, but prevent them from continuing a task paragraph.
+    const paragraph = state.push('paragraph_open', 'p', 1);
+    paragraph.map = [startLine, nextLine];
+    const inline = state.push('inline', '', 0);
+    inline.content = state.getLines(startLine, nextLine, 0, false);
+    inline.map = paragraph.map;
+    inline.children = [];
+    state.push('paragraph_close', 'p', -1);
+    state.line = nextLine;
+    return true;
+}, { alt: ['paragraph'] });
+
 md.block.ruler.before('hr', 'front_matter', (state, startLine, _endLine, silent) => {
     if (startLine !== 0)
         return false;

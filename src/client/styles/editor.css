@@ -719,3 +719,13 @@
   [data-editor-layout='split'] > div { min-height: 0; }
   .editor-toolbar button { min-width: 44px; min-height: 44px; }
 }
+
+.editor-pdf-preview {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-block: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: white;
+}

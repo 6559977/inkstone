@@ -29,9 +29,16 @@ class RenderedBlock extends WidgetType {
         host.innerHTML = this.block.html;
         host.title = t('workspace.live_preview_hint');
         let alive = true;
+        let disposePdf: (() => void) | undefined;
+        const attachments = host.querySelectorAll('a[href^="/api/files/"]');
+        if (Array.from(attachments).some((link) => /\.pdf$/i.test(link.textContent?.trim() ?? ""))) {
+            void import('./pdf-preview').then(({ mountPdfPreviews }) => {
+                if (alive) disposePdf = mountPdfPreviews(host, () => view.requestMeasure());
+            }).catch(() => {});
+        }
         const observer = new ResizeObserver(() => view.requestMeasure());
         observer.observe(host);
-        cleanup.set(host, () => { alive = false; observer.disconnect(); });
+        cleanup.set(host, () => { alive = false; disposePdf?.(); observer.disconnect(); });
         const settings = useSession.getState().settings.preview;
         const dark = document.documentElement.dataset.theme === 'dark';
         const prepare = async () => {
@@ -70,7 +77,7 @@ class RenderedBlock extends WidgetType {
                     .catch(() => useUi.getState().toast({ title: t('preview.could_not_copy'), tone: 'danger' }));
                 return;
             }
-            if (target.closest('summary')) return;
+            if (target.closest('summary, a[data-pdf-attachment]')) return;
             const wiki = target.closest<HTMLElement>('[data-wikilink]');
             if (wiki && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();

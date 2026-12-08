@@ -174,7 +174,7 @@ function SidebarAccount({ rail = false }: {
                 {displayName}
               </span>
               <span className="block truncate text-[10.5px] text-[var(--text-quaternary)]">
-                @{user.username}
+                @{user.username.replace(/^[a-z]/, (initial) => initial.toUpperCase())}
               </span>
             </span>
           </button>

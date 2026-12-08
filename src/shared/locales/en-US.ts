@@ -1112,7 +1112,7 @@ export const EN_US_MESSAGES = {
     "workspace.back_to_notes": "Back to notes",
     "workspace.block_id": "Block ID",
     "workspace.paragraph": "Body text",
-    "workspace.upload_image": "Upload image",
+    "workspace.upload_image": "Upload image or PDF",
     "workspace.block_math": "Block formula",
     "workspace.front_matter": "Note properties (YAML)",
     "workspace.hidden_comment": "Hidden comment",

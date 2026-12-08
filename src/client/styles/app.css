@@ -664,12 +664,36 @@
 .mobile-settings-content .setting-row > :last-child {
   margin-left: auto;
 }
-.mobile-bottom-nav { padding-left: 12px; padding-right: 12px; }
+.mobile-note-workspace .note-workspace-header {
+  height: 56px;
+  gap: 4px;
+  padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+  background: var(--bg-surface);
+}
+.mobile-note-workspace .note-workspace-header button { min-width: 44px; min-height: 44px; }
+.mobile-note-workspace .note-workspace-header input {
+  height: 40px;
+  padding-inline: 6px;
+  font-size: 16px;
+}
+.mobile-note-workspace .editor-toolbar {
+  background: var(--bg-sunken);
+  overscroll-behavior-x: contain;
+}
+.mobile-bottom-nav {
+  padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+}
+.mobile-bottom-nav > button { min-width: 0; }
+@media (max-width: 374px) {
+  .mobile-note-workspace .live-preview-label { display: none; }
+  .mobile-settings-content .setting-row { flex-wrap: wrap; gap: 6px 12px; }
+  .mobile-settings-content .setting-row > :last-child { max-width: 100%; }
+}
 .mobile-tab-content {
   display: inline-flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 56px;
+  min-width: min(56px, 100%);
   min-height: 48px;
   padding: 4px 8px;
   justify-content: center;

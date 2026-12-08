@@ -9,6 +9,15 @@ describe('live preview Markdown compatibility', () => {
         expect(html).toMatch(/<p[^>]*data-blank-lines="1"[^>]*>Third line/);
         expect(html).toMatch(/<p[^>]*data-blank-lines="2"[^>]*>Fourth line/);
     });
+    it('keeps copied bullet lines outside a preceding checked task', () => {
+        const source = '- [x] First task\n- [x] Second task\n\u2022 Plain line\n\u2022 Another plain line';
+        const { html } = renderMarkdown(source);
+        const host = document.createElement('div');
+        host.innerHTML = html;
+        expect(Array.from(host.querySelectorAll('.task-label'), (label) => label.textContent?.trim())).toEqual(['First task', 'Second task']);
+        expect(host.querySelector(':scope > p')?.textContent).toContain('\u2022 Plain line');
+        expect(renderMarkdownBlocks(source).blocks.map(({ startLine, endLine }) => [startLine, endLine])).toEqual([[0, 2], [2, 4]]);
+    });
     it('defaults to live rendering and preserves an explicit opt-out across settings updates', () => {
         expect(mergeSettings({}).editor.livePreview).toBe(true);
         expect(mergeSettings({ editor: { livePreview: 'false' } }).editor.livePreview).toBe(true);
