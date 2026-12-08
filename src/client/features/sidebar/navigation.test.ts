@@ -46,7 +46,7 @@ describe('folder drag feedback', () => {
     async function drag(target: EventTarget, type: string) {
         const event = new Event(type, { bubbles: true, cancelable: true });
         Object.defineProperties(event, {
-            dataTransfer: { value: { types: ['application/x-inkstone-folder'], getData: (format: string) => format === 'application/x-inkstone-folder' ? 'dragged-folder' : '', dropEffect: 'move' } },
+            dataTransfer: { value: { types: ['application/x-wiki-folder'], getData: (format: string) => format === 'application/x-wiki-folder' ? 'dragged-folder' : '', dropEffect: 'move' } },
             clientY: { value: 0 },
             relatedTarget: { value: null },
         });

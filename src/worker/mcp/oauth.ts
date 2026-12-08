@@ -64,7 +64,7 @@ export function createOAuthProvider(request: Request, env: Env): OAuthProvider<E
 }
 
 export function providerForScheduled(env: Env): OAuthProvider<Env> {
-  const origin = configuredOrigin(env.PUBLIC_URL) ?? 'https://inkstone.invalid'
+  const origin = configuredOrigin(env.PUBLIC_URL) ?? 'https://wiki.invalid'
   return providerForOrigin(origin, env)
 }
 

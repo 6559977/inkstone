@@ -88,7 +88,7 @@ export function DataSettings() {
             duration: 7000,
         });
         if (result.warnings.length)
-            console.warn(t("settings.inkstone_import_reminder"), result.warnings);
+            console.warn(t("settings.wiki_import_reminder"), result.warnings);
     };
     useEffect(() => {
         mountedRef.current = true;
@@ -180,7 +180,7 @@ export function DataSettings() {
             });
         }}/>
 
-        <SettingRow title={t("settings.import_file")} description={t("settings.supports_md_txt_zip_and_inkstone_json_exports_for_matching_ids_the_newer")}>
+        <SettingRow title={t("settings.import_file")} description={t("settings.supports_md_txt_zip_and_wiki_json_exports_for_matching_ids_the_newer")}>
           <Button size="sm" icon={<FileUp size={13}/>} loading={busy === 'import'} disabled={busy !== null} onClick={() => fileRef.current?.click()}>{t("settings.select_file")}</Button>
         </SettingRow>
 

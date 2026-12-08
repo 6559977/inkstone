@@ -64,7 +64,7 @@ export async function readFormDataWithinLimit(
 
   const bytes = await readBytesWithinLimit(req.raw?.body, maxBytes)
   try {
-    return await new Request('https://inkstone.invalid/upload', {
+    return await new Request('https://wiki.invalid/upload', {
       method: 'POST',
       headers: { 'Content-Type': contentType },
       body: bytes as BodyInit,

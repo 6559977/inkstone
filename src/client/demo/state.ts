@@ -63,7 +63,7 @@ export function createDemoState(): DemoState {
     for (const name of item.tags) if (!tagIds.has(name)) tagIds.set(name, newDemoId())
   }
   const tagColors = new Map<string, string | null>([['getting-started', '#6366f1']])
-  const preferredLocaleTag = notes[0]?.tags.find((name) => name !== 'Inkstone')
+  const preferredLocaleTag = notes[0]?.tags.find((name) => name !== 'Wiki')
   if (preferredLocaleTag) tagColors.set(preferredLocaleTag, '#b5482e')
   const welcomeShare: ShareInfo = {
     slug: 'welcome',

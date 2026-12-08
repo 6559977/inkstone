@@ -361,10 +361,10 @@ export async function s3Test(
     const aws = client(secret, config)
     const key = joinKey(
       normalizeBackupPrefix(config.prefix ?? ''),
-      `.inkstone-check-${crypto.randomUUID()}`,
+      `.wiki-check-${crypto.randomUUID()}`,
     )
     const url = objectUrl(config, key)
-    const payload = new TextEncoder().encode(`inkstone ${new Date().toISOString()}`)
+    const payload = new TextEncoder().encode(`wiki ${new Date().toISOString()}`)
     let written = false
     let readWriteSucceeded = false
     let primaryFailure: TestConnectionResult | null = null

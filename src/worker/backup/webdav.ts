@@ -206,9 +206,9 @@ export async function webdavTest(
     const prefix = normalizeBackupPrefix(config.prefix ?? '')
     if (prefix) await ensureDirs(base, auth, [prefix], new Set(), signal)
 
-    const checkPath = [prefix, `.inkstone-check-${crypto.randomUUID()}`].filter(Boolean).join('/')
+    const checkPath = [prefix, `.wiki-check-${crypto.randomUUID()}`].filter(Boolean).join('/')
     const checkUrl = childUrl(base, checkPath)
-    const payload = new TextEncoder().encode(`inkstone ${new Date().toISOString()}`)
+    const payload = new TextEncoder().encode(`wiki ${new Date().toISOString()}`)
     let written = false
     let readWriteSucceeded = false
     let primaryFailure: TestConnectionResult | null = null

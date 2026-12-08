@@ -210,7 +210,7 @@ function ViewItem({ icon, label, view, count, active, onSelect, }: {
     const acceptsDrop = view === 'unfiled' || view === 'starred' || view === 'archived' || view === 'trash';
     const deleteNote = useNotes((s) => s.deleteNote);
     return (<button type="button" aria-current={active ? 'page' : undefined} onClick={() => onSelect(view)} onDragOver={(e) => {
-            if (!acceptsDrop || !e.dataTransfer.types.includes('application/x-inkstone-note'))
+            if (!acceptsDrop || !e.dataTransfer.types.includes('application/x-wiki-note'))
                 return;
             e.preventDefault();
             setDropping(true);
@@ -219,7 +219,7 @@ function ViewItem({ icon, label, view, count, active, onSelect, }: {
                 setDropping(false);
         }} onDrop={(e) => {
             setDropping(false);
-            const id = e.dataTransfer.getData('application/x-inkstone-note');
+            const id = e.dataTransfer.getData('application/x-wiki-note');
             if (!id)
                 return;
             e.preventDefault();
@@ -339,7 +339,7 @@ export function FolderSection({ mobile = false }: { mobile?: boolean }) {
     }, [folders, movingId]);
     return (<>
       <section className={cn('mt-4 rounded-[var(--r-md)]', rootDropping && 'ring-1 ring-[var(--accent)]')} onDragOverCapture={(event) => {
-            if (!event.dataTransfer.types.includes('application/x-inkstone-folder') && !event.dataTransfer.types.includes('application/x-inkstone-note'))
+            if (!event.dataTransfer.types.includes('application/x-wiki-folder') && !event.dataTransfer.types.includes('application/x-wiki-note'))
                 return;
             if (event.target instanceof Element && event.target.closest('[data-folder-drop-target]')) {
                 setRootDropping(false);
@@ -352,14 +352,14 @@ export function FolderSection({ mobile = false }: { mobile?: boolean }) {
             if (leftDropTarget(event))
                 setRootDropping(false);
         }} onDrop={(event) => {
-            const noteId = event.dataTransfer.getData('application/x-inkstone-note');
+            const noteId = event.dataTransfer.getData('application/x-wiki-note');
             if (noteId) {
                 event.preventDefault();
                 setRootDropping(false);
                 void useNotes.getState().patchNote(noteId, { folderId: null });
                 return;
             }
-            const folderId = event.dataTransfer.getData('application/x-inkstone-folder');
+            const folderId = event.dataTransfer.getData('application/x-wiki-folder');
             if (!folderId)
                 return;
             event.preventDefault();
@@ -526,13 +526,13 @@ function FolderRow({ node, notesByFolder, mobile, canOpenToSide, siblings, index
             setMenuOpen(false);
             menu.onContextMenu(event);
         }} onDragOver={(e) => {
-            if (!e.dataTransfer.types.includes('application/x-inkstone-note') &&
-                !e.dataTransfer.types.includes('application/x-inkstone-folder'))
+            if (!e.dataTransfer.types.includes('application/x-wiki-note') &&
+                !e.dataTransfer.types.includes('application/x-wiki-folder'))
                 return;
             e.preventDefault();
             e.stopPropagation();
             e.dataTransfer.dropEffect = 'move';
-            if (e.dataTransfer.types.includes('application/x-inkstone-note')) {
+            if (e.dataTransfer.types.includes('application/x-wiki-note')) {
                 setDropState('inside');
                 return;
             }
@@ -546,12 +546,12 @@ function FolderRow({ node, notesByFolder, mobile, canOpenToSide, siblings, index
             e.preventDefault();
             e.stopPropagation();
             setDropState('none');
-            const noteId = e.dataTransfer.getData('application/x-inkstone-note');
+            const noteId = e.dataTransfer.getData('application/x-wiki-note');
             if (noteId) {
                 void patchNote(noteId, { folderId: node.id });
                 return;
             }
-            const folderId = e.dataTransfer.getData('application/x-inkstone-folder');
+            const folderId = e.dataTransfer.getData('application/x-wiki-folder');
             if (folderId && folderId !== node.id) {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const ratio = rect.height ? (e.clientY - rect.top) / rect.height : 0.5;
@@ -566,7 +566,7 @@ function FolderRow({ node, notesByFolder, mobile, canOpenToSide, siblings, index
                     void onMove(folderId, node.id, null);
             }
         }} draggable={!renaming} onDragStart={(e) => {
-            e.dataTransfer.setData('application/x-inkstone-folder', node.id);
+            e.dataTransfer.setData('application/x-wiki-folder', node.id);
             e.dataTransfer.effectAllowed = 'move';
         }} className={cn('group relative flex h-11 items-center gap-1 rounded-[var(--r-md)] pr-1 md:h-[30px]', 'transition-colors duration-[var(--dur-fast)]', active
             ? 'text-[var(--text-primary)] hover:bg-[var(--bg-hover)]'

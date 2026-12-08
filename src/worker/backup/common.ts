@@ -6,7 +6,7 @@ export interface DeliverResult {
 }
 
 
-export const BACKUP_USER_AGENT = `Mozilla/5.0 (compatible; InkstoneBackup/${APP_VERSION})`
+export const BACKUP_USER_AGENT = `Mozilla/5.0 (compatible; WikiBackup/${APP_VERSION})`
 
 
 export function friendlyError(err: unknown): string {

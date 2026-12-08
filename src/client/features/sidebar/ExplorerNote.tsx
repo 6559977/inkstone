@@ -48,7 +48,7 @@ export function ExplorerNote({ note, depth, canOpenToSide }: { note: NoteSummary
     ];
     return <div role="treeitem" aria-level={depth + 1} aria-selected={active} data-tree-note-id={note.id}>
         <div ref={anchor} draggable onDragStart={(event) => {
-            event.dataTransfer.setData('application/x-inkstone-note', note.id);
+            event.dataTransfer.setData('application/x-wiki-note', note.id);
             event.dataTransfer.effectAllowed = 'move';
         }} onContextMenu={(event) => { setMenuOpen(false); contextMenu.onContextMenu(event); }} className={cn('group relative flex h-11 items-center gap-1 rounded-[var(--r-md)] pr-1 md:h-[30px]', active ? 'bg-[var(--accent-soft)] text-[var(--text-primary)]' : 'text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]')} style={{ paddingLeft: 6 + depth * 13 }}>
             <span className="w-8 shrink-0 md:w-4"/>

@@ -81,7 +81,7 @@ async function highlightCodeBlocks(root: HTMLElement): Promise<void> {
         }
         catch (err) {
             code.textContent = source;
-            console.warn(t("markdown.inkstone_code_highlighting_failed_showing_plain_text"), err);
+            console.warn(t("markdown.wiki_code_highlighting_failed_showing_plain_text"), err);
         }
         decorateCodeBlock(block);
     }));
@@ -161,7 +161,7 @@ async function getKatex(): Promise<KatexLike | null> {
         void loading.catch((err) => {
             if (katexPromise === loading)
                 katexPromise = null;
-            console.warn(t("markdown.inkstone_math_rendering_failed_to_load"), err);
+            console.warn(t("markdown.wiki_math_rendering_failed_to_load"), err);
         });
     }
     try {
@@ -247,7 +247,7 @@ async function getMermaid(): Promise<MermaidApi> {
         void loading.catch((err) => {
             if (mermaidPromise === loading)
                 mermaidPromise = null;
-            console.warn(t("markdown.inkstone_diagram_rendering_failed_to_load"), err);
+            console.warn(t("markdown.wiki_diagram_rendering_failed_to_load"), err);
         });
     }
     return mermaidPromise;

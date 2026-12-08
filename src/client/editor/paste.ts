@@ -96,7 +96,7 @@ export async function insertFiles(view: EditorView, files: File[], handlers: Pas
 
     const pending = files.map((file) => {
         const range = view.state.selection.main;
-        const marker = `<!-- inkstone-upload:${uploadId()} -->`;
+        const marker = `<!-- wiki-upload:${uploadId()} -->`;
         const placeholder = `${t("editor.uploading_value0", { value0: escapeMarkdownLabel(file.name) })}${marker}`;
         const preceding = view.state.doc.sliceString(Math.max(0, range.from - 2), range.from);
         const prefix = range.from === 0 || preceding.endsWith("\n\n") ? "" : preceding.endsWith("\n") ? "\n" : "\n\n";
