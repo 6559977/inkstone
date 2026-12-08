@@ -44,7 +44,7 @@ export function AboutSettings() {
               {user?.role === 'owner' && <Badge tone="accent">{t("common.owner")}</Badge>}
             </div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-[var(--text-tertiary)]">
-              <UserRound size={11}/>@{user?.username}
+              <UserRound size={11}/>@{user?.username.replace(/^[a-z]/, (initial) => initial.toUpperCase())}
             </div>
           </div>
           <Button size="sm" variant="ghost" icon={<LogOut size={13}/>} loading={loggingOut} disabled={loggingOut} onClick={() => void exit()}>{t("common.exit")}</Button>
