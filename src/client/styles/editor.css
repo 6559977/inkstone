@@ -720,12 +720,78 @@
   .editor-toolbar button { min-width: 44px; min-height: 44px; }
 }
 
-.editor-pdf-preview {
+.editor-pdf-card {
   display: block;
-  max-inline-size: 100%;
-  block-size: auto;
-  margin-block: 6px;
+  margin-block: 8px;
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  color: var(--text-primary);
 }
+.editor-pdf-header,
+.editor-pdf-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.editor-pdf-header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.ink-prose .editor-pdf-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .86em;
+  font-weight: 600;
+}
+.editor-pdf-tools { flex-wrap: wrap; font-size: 12px; }
+.editor-pdf-tools button,
+.editor-pdf-tools input {
+  min-height: 32px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  background: var(--bg-base);
+  text-align: center;
+}
+.editor-pdf-tools button { min-width: 32px; }
+.editor-pdf-tools button:hover { background: var(--bg-hover); }
+.editor-pdf-tools input { width: 46px; font-size: 16px; }
+.editor-pdf-tools .editor-pdf-zoom { min-width: 36px; text-align: center; }
+.editor-pdf-status { display: block; padding: 12px; }
+.editor-pdf-body {
+  display: flex;
+  height: clamp(250px, 62vh, 620px);
+  background: var(--bg-sunken);
+}
+.editor-pdf-pages,
+.editor-pdf-thumbnails {
+  position: relative;
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+}
+.editor-pdf-pages { flex: 1; min-width: 0; }
+.editor-pdf-thumbnails {
+  width: min(25%, 116px);
+  border-inline-end: 1px solid var(--border-subtle);
+}
+.editor-pdf-thumbnails[hidden] { display: none; }
+.editor-pdf-thumbnails button { display: block; width: 100%; margin-bottom: 8px; font-size: 12px; }
+.editor-pdf-page,
+.editor-pdf-thumbnail-page {
+  display: block;
+  background: white;
+  color: #334155;
+  border-radius: 3px;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 12%);
+}
+.editor-pdf-page { width: var(--pdf-zoom, 100%); margin: 0 auto 10px; }
+.editor-pdf-preview { display: block; width: 100%; height: auto; border-radius: inherit; }

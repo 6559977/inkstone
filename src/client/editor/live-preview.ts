@@ -77,7 +77,7 @@ class RenderedBlock extends WidgetType {
                     .catch(() => useUi.getState().toast({ title: t('preview.could_not_copy'), tone: 'danger' }));
                 return;
             }
-            if (target.closest('summary, a[data-pdf-attachment]')) return;
+            if (target.closest('summary, [data-pdf-attachment]')) return;
             const wiki = target.closest<HTMLElement>('[data-wikilink]');
             if (wiki && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
@@ -87,7 +87,8 @@ class RenderedBlock extends WidgetType {
                 else if (parsed.noteTitle) void useNotes.getState().createNote({ title: parsed.noteTitle });
                 return;
             }
-            if ((event.metaKey || event.ctrlKey) && target.closest('a[href]')) return;
+            const link = target.closest<HTMLAnchorElement>('a[href]');
+            if (link && (/^https?:/i.test(link.getAttribute('href') ?? '') || event.metaKey || event.ctrlKey)) return;
             event.preventDefault();
             // Preserve the source line under the pointer, including rows inside tables/lists.
             const mapped = target.closest<HTMLElement>('[data-line]');
@@ -118,7 +119,7 @@ interface LiveState {
     revision: number;
 }
 
-function decorate(state: EditorState, live: LiveState, title: string, attachmentsOnly: boolean): DecorationSet {
+function decorate(state: EditorState, live: LiveState, title: string, linksAndAttachmentsOnly: boolean): DecorationSet {
     if (searchPanelOpen(state)) return Decoration.none;
     const ranges: Range<Decoration>[] = [];
     const source = state.doc.toString();
@@ -126,7 +127,10 @@ function decorate(state: EditorState, live: LiveState, title: string, attachment
         if (block.startLine >= state.doc.lines || block.endLine <= block.startLine) continue;
         const from = state.doc.line(block.startLine + 1).from;
         const to = state.doc.line(Math.min(block.endLine, state.doc.lines)).to;
-        if (attachmentsOnly && !isStandaloneAttachment(source.slice(from, to).trim())) continue;
+        if (linksAndAttachmentsOnly &&
+            !isStandaloneAttachment(source.slice(from, to).trim()) &&
+            !/^<p\b[^>]*>\s*<img\b[^>]*\bsrc="https?:[^"]+"[^>]*>\s*<\/p>\s*$/i.test(block.html) &&
+            !/^<p\b[^>]*>\s*<a href="https?:[^"]+"[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*<\/p>\s*$/i.test(block.html)) continue;
         const active = state.selection.ranges.some((range) =>
             (live.focused || !range.empty) && range.from <= to && range.to >= from);
         if (active || from === to || block.html.startsWith('<div class="table-wrap"')) continue;
@@ -141,12 +145,12 @@ function isStandaloneAttachment(source: string): boolean {
 }
 
 /** Decorations change presentation only; all editing, undo, search and saving use Markdown. */
-export function livePreview(onHeadings: (headings: Heading[]) => void, getTitle: () => string = () => '', attachmentsOnly = false): Extension {
+export function livePreview(onHeadings: (headings: Heading[]) => void, getTitle: () => string = () => '', linksAndAttachmentsOnly = false): Extension {
     const field = StateField.define<LiveState>({
         create(state) {
             const result = renderMarkdownBlocks(state.doc.toString());
             const value: LiveState = { ...result, decorations: Decoration.none, focused: false, revision: 0 };
-            value.decorations = decorate(state, value, getTitle(), attachmentsOnly);
+            value.decorations = decorate(state, value, getTitle(), linksAndAttachmentsOnly);
             return value;
         },
         update(value, tr) {
@@ -168,7 +172,7 @@ export function livePreview(onHeadings: (headings: Heading[]) => void, getTitle:
             }) : value.blocks;
             const next = { ...value, blocks: mapped, ...(refreshed ? renderMarkdownBlocks(tr.state.doc.toString()) : {}),
                 focused: focused ? focused.value : value.focused, revision: value.revision + (refreshed?.value ? 1 : 0) };
-            next.decorations = decorate(tr.state, next, getTitle(), attachmentsOnly);
+            next.decorations = decorate(tr.state, next, getTitle(), linksAndAttachmentsOnly);
             return next;
         },
         provide: (field) => EditorView.decorations.from(field, (value) => value.decorations),

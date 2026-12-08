@@ -7,13 +7,13 @@ import { Button, IconButton } from '../../components/primitives';
 import { Input } from '../../components/form';
 import { Menu, Modal, Tooltip, type MenuItem } from '../../components/overlay';
 import { cn } from '../../lib/cn';
-import { insertAdvancedCodeBlock, insertBlockId, insertCallout, insertCodeBlock, insertDetails, insertFootnote, insertFrontMatter, insertHorizontalRule, insertImage, insertLink, insertMathBlock, insertMermaid, insertTable, insertTabs, insertTag, setHeading, toggleBlockReference, toggleBold, toggleBulletList, toggleComment, toggleHighlight, toggleInlineCode, toggleInlineMath, toggleItalic, toggleNoteEmbed, toggleOrderedList, toggleQuote, toggleStrikethrough, toggleTaskList, toggleWikiLink } from '../../editor/commands';
+import { insertAdvancedCodeBlock, insertBlockId, insertCallout, insertCodeBlock, insertDetails, insertFootnote, insertFrontMatter, insertHorizontalRule, insertLink, insertMathBlock, insertMermaid, insertTable, insertTabs, insertTag, setHeading, toggleBlockReference, toggleBold, toggleBulletList, toggleComment, toggleHighlight, toggleInlineCode, toggleInlineMath, toggleItalic, toggleNoteEmbed, toggleOrderedList, toggleQuote, toggleStrikethrough, toggleTaskList, toggleWikiLink } from '../../editor/commands';
 import { t } from '../../lib/i18n';
 import { editorCombo } from '../../editor/shortcuts';
 import { toggleParagraphIndent } from '../../editor/commands';
 import { openFindPanel } from '../../editor/search';
 
-type ToolbarMenu = 'heading' | 'reference' | 'image' | 'note' | 'code' | 'math' | 'block';
+type ToolbarMenu = 'heading' | 'reference' | 'note' | 'code' | 'math' | 'block';
 
 export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }: {
     runCommand?: (command: (target: EditorView) => boolean) => void;
@@ -23,7 +23,6 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
 }) {
     const headingRef = useRef<HTMLButtonElement>(null);
     const referenceRef = useRef<HTMLButtonElement>(null);
-    const imageRef = useRef<HTMLButtonElement>(null);
     const noteRef = useRef<HTMLButtonElement>(null);
     const codeRef = useRef<HTMLButtonElement>(null);
     const mathRef = useRef<HTMLButtonElement>(null);
@@ -63,10 +62,6 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
         { id: 'block-reference', label: t('workspace.block_reference'), onSelect: run(toggleBlockReference) },
         { id: 'footnote', label: t('workspace.footnote'), onSelect: run(insertFootnote), separatorBefore: true },
     ];
-    const imageItems: MenuItem[] = [
-        { id: 'upload-image', label: t('workspace.upload_image'), onSelect: pickImage },
-        { id: 'remote-image', label: t('workspace.remote_image'), onSelect: run(insertImage()) },
-    ];
     const noteItems: MenuItem[] = [
         { id: 'tag', label: t('workspace.insert_tag'), onSelect: run(insertTag) },
         { id: 'block-id', label: t('workspace.block_id'), onSelect: run(insertBlockId) },
@@ -91,7 +86,6 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
     const menus = [
         { id: 'heading', anchor: headingRef, label: t('workspace.title_level'), items: headingItems, width: 224 },
         { id: 'reference', anchor: referenceRef, label: t('workspace.links_and_references'), items: referenceItems, width: 200 },
-        { id: 'image', anchor: imageRef, label: t('workspace.insert_image'), items: imageItems, width: 176 },
         { id: 'note', anchor: noteRef, label: t('workspace.note_tools'), items: noteItems, width: 224 },
         { id: 'code', anchor: codeRef, label: t('workspace.code_and_diagrams'), items: codeItems, width: 192 },
         { id: 'math', anchor: mathRef, label: t('workspace.math'), items: mathItems, width: 176 },
@@ -131,7 +125,7 @@ export function EditorToolbar({ runCommand, view, onPickImage, mobile = false }:
       <ToolButton label={t('common.quote')} combo={editorCombo('quote')} onClick={run(toggleQuote)}><Quote size={14}/></ToolButton>
       <Divider />
       {menuButton('reference', <Link2 size={14}/>, { label: t('workspace.link'), combo: editorCombo('link'), onClick: run(insertLink()) })}
-      {menuButton('image', <ImageIcon size={14}/>, { label: t('workspace.upload_image'), onClick: pickImage })}
+      <ToolButton label={t('workspace.upload_image')} onClick={pickImage}><ImageIcon size={14}/></ToolButton>
       {menuButton('note', <FileText size={14}/>)}
       <Divider />
       {menuButton('code', <Braces size={14}/>, { label: t('workspace.code_block'), onClick: run(insertCodeBlock) })}

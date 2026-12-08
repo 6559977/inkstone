@@ -266,23 +266,6 @@ export function insertLink(url = ''): StateCommand {
         return true;
     };
 }
-export function insertImage(url = ''): StateCommand {
-    return ({ state, dispatch }) => {
-        const changes = state.changeByRange((range) => {
-            const alt = state.sliceDoc(range.from, range.to).replace(/\\/g, '\\\\').replace(/[\[\]]/g, '\\$&');
-            const destination = url
-                ? `<${url.replace(/[\u0000-\u0020<>]/g, (value) => encodeURIComponent(value))}>`
-                : '';
-            const insert = `![${alt}](${destination})`;
-            return {
-                changes: { from: range.from, to: range.to, insert },
-                range: EditorSelection.cursor(alt ? range.from + insert.length - 1 : range.from + 2),
-            };
-        });
-        dispatch(state.update(changes, { scrollIntoView: true, userEvent: 'input.format' }));
-        return true;
-    };
-}
 export function insertText(text: string, cursorOffset?: number): StateCommand {
     return ({ state, dispatch }) => {
         const changes = state.changeByRange((range) => ({

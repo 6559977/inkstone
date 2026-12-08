@@ -1,5 +1,6 @@
 import { EditorSelection } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
+import { syntaxTree } from '@codemirror/language';
 import { truncateText } from '@shared/text-utils';
 import { t } from "../lib/i18n";
 
@@ -42,6 +43,18 @@ export function pasteExtension(handlers: PasteHandlers) {
 
             if (text && URL_RE.test(text)) {
                 const range = view.state.selection.main;
+                const before = view.state.sliceDoc(view.state.doc.lineAt(range.from).from, range.from);
+                if (isImageUrl(text) && !/\]\(<?$/.test(before) && !isCodeAtCursor(view, range.from)) {
+                    const selected = view.state.sliceDoc(range.from, range.to);
+                    const insert = attachmentBlock(view, range.from, markdownLink(selected, text, true));
+                    event.preventDefault();
+                    view.dispatch({
+                        changes: { from: range.from, to: range.to, insert },
+                        selection: EditorSelection.cursor(range.from + insert.length),
+                        userEvent: 'input.paste',
+                    });
+                    return true;
+                }
                 if (!range.empty) {
                     const selected = view.state.sliceDoc(range.from, range.to);
                     if (!URL_RE.test(selected.trim())) {
@@ -91,6 +104,28 @@ export function pasteExtension(handlers: PasteHandlers) {
         },
     });
 }
+function isImageUrl(value: string): boolean {
+    try {
+        const url = new URL(value);
+        return /\.(?:avif|bmp|gif|heic|heif|ico|jpe?g|png|svg|webp)$/i.test(url.pathname);
+    } catch {
+        return false;
+    }
+}
+function isCodeAtCursor(view: EditorView, position: number): boolean {
+    let node = syntaxTree(view.state).resolveInner(position, -1);
+    while (node) {
+        if (node.name === 'FencedCode' || node.name === 'CodeBlock' || node.name === 'InlineCode') return true;
+        if (!node.parent) break;
+        node = node.parent;
+    }
+    return false;
+}
+function attachmentBlock(view: EditorView, position: number, markdown: string): string {
+    const preceding = view.state.doc.sliceString(Math.max(0, position - 2), position);
+    const prefix = position === 0 || preceding.endsWith('\n\n') ? '' : preceding.endsWith('\n') ? '\n' : '\n\n';
+    return prefix + markdown + '\n\n';
+}
 export async function insertFiles(view: EditorView, files: File[], handlers: PasteHandlers, asBlocks = false): Promise<void> {
 
 
@@ -98,9 +133,7 @@ export async function insertFiles(view: EditorView, files: File[], handlers: Pas
         const range = view.state.selection.main;
         const marker = `<!-- wiki-upload:${uploadId()} -->`;
         const placeholder = `${t("editor.uploading_value0", { value0: escapeMarkdownLabel(file.name) })}${marker}`;
-        const preceding = view.state.doc.sliceString(Math.max(0, range.from - 2), range.from);
-        const prefix = range.from === 0 || preceding.endsWith("\n\n") ? "" : preceding.endsWith("\n") ? "\n" : "\n\n";
-        const insert = asBlocks ? prefix + placeholder + "\n\n" : placeholder;
+        const insert = asBlocks ? attachmentBlock(view, range.from, placeholder) : placeholder;
         view.dispatch({
             changes: { from: range.from, to: range.to, insert },
             selection: EditorSelection.cursor(range.from + insert.length),

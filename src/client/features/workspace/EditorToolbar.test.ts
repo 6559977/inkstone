@@ -69,22 +69,10 @@ describe('editor toolbar interactions', () => {
     expect(document.querySelector('[role="tooltip"]')?.textContent).toBe(t('common.highlight'))
     expect(document.querySelector('[role="tooltip"] kbd')).toBeNull()
   })
-  it('keeps uploading one click away and inserts remote image syntax through the image menu', async () => {
+  it('keeps uploading available as a single toolbar button', async () => {
     const pickImage = vi.fn()
-    let state = EditorState.create({ doc: 'Alt text', selection: EditorSelection.range(0, 8) })
-    await act(() => root.render(createElement(EditorToolbar, {
-      onPickImage: pickImage,
-      runCommand: (command) => command({ state, dispatch: (transaction: { state: EditorState }) => { state = transaction.state } } as never),
-    })))
+    await act(() => root.render(createElement(EditorToolbar, { onPickImage: pickImage })))
     await act(() => toolbarButton(t('workspace.upload_image')).click())
-    expect(pickImage).toHaveBeenCalledOnce()
-    expect(document.querySelector('[role="menu"]')).toBeNull()
-
-    await act(() => toolbarButton(t('workspace.insert_image')).click())
-    const remote = [...document.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')]
-      .find((node) => node.textContent === t('workspace.remote_image'))!
-    await act(() => remote.click())
-    expect(state.doc.toString()).toBe('![Alt text]()')
     expect(pickImage).toHaveBeenCalledOnce()
     expect(document.querySelector('[role="menu"]')).toBeNull()
   })

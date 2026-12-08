@@ -24,7 +24,7 @@ const externalValueUpdate = Annotation.define<boolean>();
 export interface CodeEditorProps {
     value: string;
     live?: boolean;
-    previewAttachments?: boolean;
+    previewLinksAndAttachments?: boolean;
     noteTitle?: string;
     onHeadings?: (headings: Heading[]) => void;
     onChange: (value: string) => void;
@@ -45,7 +45,7 @@ export function DeferredCodeEditor({ visible, ...props }: CodeEditorProps & { vi
     // Preserve undo history across mode changes once editing has started.
     return visible || initialized ? <CodeEditor {...props}/> : null;
 }
-export function CodeEditor({ value, live = false, previewAttachments = false, noteTitle = '', onHeadings, onChange, settings, sources, handlers, onReady, onScroll, onCursorLine, placeholder = t("editor.start_writing"), className, }: CodeEditorProps) {
+export function CodeEditor({ value, live = false, previewLinksAndAttachments = false, noteTitle = '', onHeadings, onChange, settings, sources, handlers, onReady, onScroll, onCursorLine, placeholder = t("editor.start_writing"), className, }: CodeEditorProps) {
     const hostRef = useRef<HTMLDivElement>(null);
     const viewRef = useRef<EditorView | null>(null);
 
@@ -56,7 +56,7 @@ export function CodeEditor({ value, live = false, previewAttachments = false, no
     const lineNumbersCompartment = useRef(new Compartment());
     const tabSizeCompartment = useRef(new Compartment());
     const placeholderCompartment = useRef(new Compartment());
-    const configuredDisplay = useRef({ live, previewAttachments, lineNumbers: settings.lineNumbers });
+    const configuredDisplay = useRef({ live, previewLinksAndAttachments, lineNumbers: settings.lineNumbers });
 
     useEffect(() => {
         const host = hostRef.current;
@@ -96,7 +96,7 @@ export function CodeEditor({ value, live = false, previewAttachments = false, no
             editorTheme(),
             markdownDecorations,
             editableTables,
-            liveCompartment.current.of(live || previewAttachments ? livePreview((headings) => cbRef.current.onHeadings?.(headings), () => cbRef.current.noteTitle, !live) : []),
+            liveCompartment.current.of(live || previewLinksAndAttachments ? livePreview((headings) => cbRef.current.onHeadings?.(headings), () => cbRef.current.noteTitle, !live) : []),
             focusModePlugin,
             typewriterPlugin,
             pasteExtension(cbRef.current.handlers),
@@ -146,9 +146,9 @@ export function CodeEditor({ value, live = false, previewAttachments = false, no
     useEffect(() => {
         const view = viewRef.current;
         if (!view) return;
-        if (configuredDisplay.current.live === live && configuredDisplay.current.previewAttachments === previewAttachments && configuredDisplay.current.lineNumbers === settings.lineNumbers)
+        if (configuredDisplay.current.live === live && configuredDisplay.current.previewLinksAndAttachments === previewLinksAndAttachments && configuredDisplay.current.lineNumbers === settings.lineNumbers)
             return;
-        configuredDisplay.current = { live, previewAttachments, lineNumbers: settings.lineNumbers };
+        configuredDisplay.current = { live, previewLinksAndAttachments, lineNumbers: settings.lineNumbers };
         view.dispatch({
             effects: lineNumbersCompartment.current.reconfigure(
                 settings.lineNumbers && !live
@@ -156,8 +156,8 @@ export function CodeEditor({ value, live = false, previewAttachments = false, no
                     : [],
             ),
         });
-        view.dispatch({ effects: liveCompartment.current.reconfigure(live || previewAttachments ? livePreview((headings) => cbRef.current.onHeadings?.(headings), () => cbRef.current.noteTitle, !live) : []) });
-    }, [settings.lineNumbers, live, previewAttachments]);
+        view.dispatch({ effects: liveCompartment.current.reconfigure(live || previewLinksAndAttachments ? livePreview((headings) => cbRef.current.onHeadings?.(headings), () => cbRef.current.noteTitle, !live) : []) });
+    }, [settings.lineNumbers, live, previewLinksAndAttachments]);
 
     useEffect(() => {
         const view = viewRef.current;

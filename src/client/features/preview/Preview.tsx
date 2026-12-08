@@ -217,6 +217,17 @@ export const Preview = memo(function Preview({
   }, [committedHtml, onInitialRender, onRendered, scrollerRef])
 
 
+  useEffect(() => {
+    const host = hostRef.current
+    if (!host || !Array.from(host.querySelectorAll('a[href^="/api/files/"]')).some((link) => /\.pdf$/i.test(link.textContent?.trim() ?? ''))) return
+    let active = true
+    let dispose: (() => void) | undefined
+    void import('../../editor/pdf-preview').then(({ mountPdfPreviews }) => {
+      if (active) dispose = mountPdfPreviews(host, onRendered)
+    }).catch(() => {})
+    return () => { active = false; dispose?.() }
+  }, [committedHtml, onRendered])
+
   const onClick = (event: React.MouseEvent) => {
     const target = event.target as HTMLElement
 
