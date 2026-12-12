@@ -160,7 +160,9 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
     const header = element('span', 'editor-pdf-header')
     const tools = element('span', 'editor-pdf-tools')
     const status = element('span', 'editor-pdf-status')
-    status.textContent = t('common.loading')
+    const message = element('span', 'editor-pdf-message')
+    message.setAttribute('role', 'status')
+    status.append(message)
     link.before(card)
     link.classList.add('editor-pdf-name')
     const title = element('span', 'editor-pdf-title')
@@ -172,24 +174,56 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
     card.append(header, status)
     onResize()
 
-    let active = true
-    let stopReader: (() => void) | undefined
-    const task = getDocument({ url: href, useWasm: false })
-    void (async () => {
-      const pdf = await task.promise
-      const first = (await pdf.getPage(1)).getViewport({ scale: 1 })
-      if (!active) return
-      stopReader = setupReader(pdf, card, tools, status, first.width + ' / ' + first.height, filename)
-      onResize()
-    })().catch(() => {
-      if (active) status.textContent = t('editor.pdf_preview_failed')
-    })
+    let cancelLoad: (() => void) | undefined
+    const load = () => {
+      message.textContent = t('common.loading')
+      retry.disabled = true
+      const controller = new AbortController()
+      let task: ReturnType<typeof getDocument> | undefined
+      let active = true
+      let stopReader: (() => void) | undefined
+      const cancel = () => {
+        if (!active) return
+        active = false
+        window.clearTimeout(timeout)
+        stopReader?.()
+        controller.abort()
+        void task?.destroy().catch(() => {})
+      }
+      const fail = () => {
+        if (!active) return
+        cancel()
+        message.textContent = t('editor.pdf_load_failed')
+        retry.hidden = false
+        retry.disabled = false
+        onResize()
+      }
+      const timeout = window.setTimeout(fail, 30_000)
+      cancelLoad = cancel
+
+      void (async () => {
+        const response = await fetch(href, { signal: controller.signal })
+        if (!response.ok) throw new Error('Could not fetch PDF attachment')
+        const data = await response.arrayBuffer()
+        if (!active) return
+        task = getDocument({ data, useWasm: false })
+        const pdf = await task.promise
+        const first = (await pdf.getPage(1)).getViewport({ scale: 1 })
+        if (!active) return
+        window.clearTimeout(timeout)
+        stopReader = setupReader(pdf, card, tools, status, first.width + ' / ' + first.height, filename)
+        onResize()
+      })().catch(fail)
+    }
+    const retry = control(t('common.retry'), t('common.retry'), load)
+    retry.classList.add('editor-pdf-retry')
+    retry.hidden = true
+    status.append(retry)
+    load()
     cleanups.push(() => {
-      active = false
-      stopReader?.()
+      cancelLoad?.()
       link.classList.remove('editor-pdf-name')
       card.replaceWith(link)
-      void task.destroy().catch(() => {})
     })
   }
   return () => { for (const cleanup of cleanups) cleanup() }

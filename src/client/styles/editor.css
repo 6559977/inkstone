@@ -738,7 +738,7 @@
 .editor-pdf-header {
   flex-wrap: wrap;
   justify-content: space-between;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface);
 }
@@ -784,7 +784,16 @@
 .editor-pdf-tools button:hover { background: var(--bg-hover); }
 .editor-pdf-tools input { width: 46px; font-size: 16px; }
 .editor-pdf-tools .editor-pdf-zoom { min-width: 36px; text-align: center; }
-.editor-pdf-status { display: block; padding: 12px; }
+.editor-pdf-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--text-secondary);
+  font-size: .875rem;
+}
+.editor-pdf-retry { padding: 2px 8px; border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--accent); }
 .editor-pdf-body {
   display: flex;
   height: clamp(250px, 62vh, 620px);

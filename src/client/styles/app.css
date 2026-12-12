@@ -22,7 +22,7 @@
 .ink-login-card {
   background: #fff;
   border-color: #dbe3f2;
-  box-shadow: 0 16px 48px -24px rgb(41 66 130 / 32%);
+  box-shadow: 0 20px 60px -28px rgb(26 48 99 / 48%);
 }
 .ink-login input {
   height: 3rem;
@@ -31,6 +31,7 @@
   font-size: 1rem;
 }
 .ink-login-submit { background: var(--brand-blue); }
+.ink-login input:focus { background: var(--bg-surface); }
 .ink-login-submit:hover:enabled { background: var(--brand-blue-hover); }
 :root[data-theme='dark'] .ink-login {
   --accent: var(--brand-blue-dark);

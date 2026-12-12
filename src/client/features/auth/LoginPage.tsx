@@ -3,7 +3,7 @@ import { ArrowLeft, KeyRound, Loader2, LockKeyhole, TriangleAlert, UserRound } f
 import { LIMITS } from '@shared/constants'
 import type { TotpLoginChallenge } from '@shared/types'
 import { Logo } from '../../components/primitives'
-import { Input } from '../../components/form'
+import { Field, Input } from '../../components/form'
 import { cn } from '../../lib/cn'
 import { ApiError } from '../../lib/api'
 import { t } from '../../lib/i18n'
@@ -90,8 +90,8 @@ export function LoginPage() {
   return (
     <main className="ink-login flex min-h-full items-center justify-center px-4 pt-[calc(32px+env(safe-area-inset-top))] pb-[calc(24px+env(safe-area-inset-bottom))]">
       <div className="ink-login-card anim-rise w-full max-w-[400px] rounded-[24px] border px-6 py-8 sm:px-9 sm:py-10">
-        <div className="mb-7 flex flex-col items-center text-center">
-          <Logo size={68} className="mb-2"/>
+        <div className="mb-6 flex flex-col items-center text-center">
+          <Logo size={56} className="mb-3"/>
           <h1
             className="ink-wordmark text-[30px] text-[var(--text-primary)]"
           >
@@ -139,41 +139,43 @@ export function LoginPage() {
             </>
           ) : (
             <>
-              <Input
-                aria-label={t("common.username")}
-                leading={<UserRound size={15}/>}
-                value={username}
-                onChange={(event) => setUsername(event.target.value)}
-                disabled={busy}
-                placeholder={t("common.username")}
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-              />
-              <Input
-                aria-label={t("common.password")}
-                leading={<LockKeyhole size={15}/>}
-                type="password"
-                value={password}
-                maxLength={LIMITS.passwordMaxLength}
-                onChange={(event) => setPassword(event.target.value)}
-                disabled={busy}
-                placeholder={registerMode ? t("auth.password_minimum_8_characters") : t("common.password")}
-                autoComplete={registerMode ? 'new-password' : 'current-password'}
-              />
+              <Field label={t("common.username")}>
+                <Input
+                  leading={<UserRound size={15}/>}
+                  value={username}
+                  onChange={(event) => setUsername(event.target.value)}
+                  disabled={busy}
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                />
+              </Field>
+              <Field label={t("common.password")}>
+                <Input
+                  leading={<LockKeyhole size={15}/>}
+                  type="password"
+                  value={password}
+                  maxLength={LIMITS.passwordMaxLength}
+                  onChange={(event) => setPassword(event.target.value)}
+                  disabled={busy}
+                  placeholder={registerMode ? t("auth.password_minimum_8_characters") : undefined}
+                  autoComplete={registerMode ? 'new-password' : 'current-password'}
+                />
+              </Field>
             </>
           )}
           {!challenge && registerMode && (
-            <Input
-              aria-label={t("auth.confirm_password")}
-              type="password"
-              value={confirmation}
-              maxLength={LIMITS.passwordMaxLength}
-              onChange={(event) => setConfirmation(event.target.value)}
-              disabled={busy}
-              placeholder={t("auth.confirm_password")}
-              autoComplete="new-password"
-            />
+            <Field label={t("auth.confirm_password")}>
+              <Input
+                type="password"
+                value={confirmation}
+                maxLength={LIMITS.passwordMaxLength}
+                onChange={(event) => setConfirmation(event.target.value)}
+                disabled={busy}
+                placeholder={t("auth.confirm_password")}
+                autoComplete="new-password"
+              />
+            </Field>
           )}
           <button
             type="submit"

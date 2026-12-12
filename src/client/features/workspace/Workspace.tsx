@@ -238,6 +238,8 @@ export function Workspace({ onMobileBack, pane = 'active', grouped = false, }: {
         command(view);
         if (!view.dom.querySelector('.ink-note-search')?.contains(document.activeElement)) view.focus();
     }, [view]);
+    const restorePreviewReading = useCallback((scroller: HTMLElement) => restoreReading(scroller, readingKey), [readingKey, restoreReading]);
+    const savePreviewReading = useCallback((scroller: HTMLElement) => saveReadingPosition(scroller, readingKey), [readingKey, saveReadingPosition]);
     const invalidateSyncAnchors = useSyncScroll(view, previewScrollerRef, settings.preview.syncScroll && showSplit);
     const jumpToHeading = useCallback((heading: Heading) => {
         if (view && showEditor) {
@@ -503,7 +505,7 @@ export function Workspace({ onMobileBack, pane = 'active', grouped = false, }: {
         {showSplit && !isMobile && (<SplitResizer label={t("workspace.resize_editor_and_preview_panes")} containerRef={containerRef} ratio={1 - effectiveSplitRatio} onChange={(previewRatio) => setLayout({ splitRatio: 1 - previewRatio })} onReset={() => setLayout({ splitRatio: null })}/>)}
 
         {showPreview && (<div className={cn('flex min-h-0 min-w-0 overflow-hidden border-[var(--border-subtle)] bg-[var(--bg-editor)]', showSplit && (isMobile ? 'flex-1 border-t' : 'border-r'), layout === 'preview' && 'flex-1')} style={{ width: layout === 'split' && !isMobile ? previewWidth : '100%' }}>
-            <Preview key={note.id} content={content} noteId={note.id} noteTitle={note.title} onHeadings={setHeadings} scrollerRef={previewScrollerRef} onRendered={invalidateSyncAnchors} onInitialRender={(scroller) => restoreReading(scroller, readingKey)} onScroll={(scroller) => saveReadingPosition(scroller, readingKey)} className="min-w-0 flex-1"/>
+            <Preview key={note.id} content={content} noteId={note.id} noteTitle={note.title} onHeadings={setHeadings} scrollerRef={previewScrollerRef} onRendered={invalidateSyncAnchors} onInitialRender={restorePreviewReading} onScroll={savePreviewReading} className="min-w-0 flex-1"/>
             {outlineVisible && (<Outline headings={headings} onSelect={jumpToHeading} scrollerRef={previewScrollerRef}/>)}
           </div>)}
         {!showPreview && outlineVisible && <Outline headings={headings} onSelect={jumpToHeading}/>}

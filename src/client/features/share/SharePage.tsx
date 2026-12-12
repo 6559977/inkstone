@@ -195,6 +195,22 @@ export function SharePage({ slug }: {
         setDark(next);
         document.documentElement.dataset.theme = next ? 'dark' : 'light';
     };
+    const downloadDisabled = note?.share.allowDownload === false;
+    useEffect(() => {
+        if (!downloadDisabled) return;
+        const preventSavePage = (event: KeyboardEvent) => {
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 's') {
+                event.preventDefault();
+            }
+        };
+        window.addEventListener('keydown', preventSavePage);
+        return () => window.removeEventListener('keydown', preventSavePage);
+    }, [downloadDisabled]);
+    const preventImageSave = downloadDisabled
+        ? (event: React.SyntheticEvent) => {
+            if (event.target instanceof HTMLImageElement) event.preventDefault();
+        }
+        : undefined;
     const stats = note ? countText(note.content) : null;
     return (<div className="ink-share-page h-full overflow-y-auto overscroll-contain">
       <header className="ink-share-bar sticky top-0 z-10 border-b border-[var(--border-subtle)] pt-[env(safe-area-inset-top)] backdrop-blur">
@@ -261,6 +277,9 @@ export function SharePage({ slug }: {
               onKeyDown={onContentKeyDown}
               onCopy={note.share.allowCopy === false ? (event) => event.preventDefault() : undefined}
               className="ink-prose ink-share-prose"
+              onContextMenu={preventImageSave}
+              onDragStart={preventImageSave}
+              data-download-disabled={preventImageSave ? '' : undefined}
               data-copy-disabled={note.share.allowCopy === false ? '' : undefined}
               dangerouslySetInnerHTML={htmlObj}
             />
