@@ -308,6 +308,8 @@ export const ZH_CN_MESSAGES = {
     "editor.pdf_page_number": "页码",
     "editor.pdf_thumbnails": "页面缩略图",
     "editor.pdf_zoom_out": "缩小",
+    "editor.pdf_fullscreen": "全屏查看",
+    "editor.pdf_exit_fullscreen": "退出全屏",
     "editor.pdf_zoom_in": "放大",
     "editor.pdf_load_failed": "无法加载 PDF。",
     "editor.pdf_preview_failed": "无法显示这一页",

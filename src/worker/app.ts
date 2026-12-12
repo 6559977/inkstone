@@ -39,7 +39,7 @@ export function createApp() {
       'Content-Security-Policy',
         "default-src 'self'; base-uri 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; " +
         `img-src 'self' data: blob: ${imageSchemes}; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; ` +
-        `manifest-src 'self'; media-src 'self' blob:; form-action ${formAction}; frame-src 'none'; ` +
+        `manifest-src 'self'; media-src 'self' blob:; form-action ${formAction}; frame-src blob:; ` +
         "frame-ancestors 'none'; object-src 'none'",
     )
     if (isHttps) {

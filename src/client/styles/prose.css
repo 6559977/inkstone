@@ -856,6 +856,16 @@
 .ink-prose figure {
   margin: 1em 0;
 }
+.ink-prose :is(p, figure):has(> img:only-of-type):not(:has(> :not(img, figcaption))) {
+  max-inline-size: 100%;
+  min-inline-size: min(120px, 100%);
+}
+/* Native resize handles work without changing the attachment or note. */
+.ink-prose :is(p, figure):has(> img:first-child:last-child),
+.ink-prose figure:has(> img:first-child + figcaption:last-child) {
+  overflow: hidden;
+  resize: horizontal;
+}
 .ink-prose figure img {
   margin-bottom: 0.4em;
 }

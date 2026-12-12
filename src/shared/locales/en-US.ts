@@ -307,6 +307,8 @@ export const EN_US_MESSAGES = {
     "editor.pdf_page_number": "Page number",
     "editor.pdf_thumbnails": "Page thumbnails",
     "editor.pdf_zoom_out": "Zoom out",
+    "editor.pdf_fullscreen": "Full screen",
+    "editor.pdf_exit_fullscreen": "Exit full screen",
     "editor.pdf_zoom_in": "Zoom in",
     "editor.pdf_load_failed": "Could not load the PDF.",
     "editor.pdf_preview_failed": "Could not render this page",

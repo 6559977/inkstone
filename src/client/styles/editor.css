@@ -797,7 +797,41 @@
 .editor-pdf-body {
   display: flex;
   height: clamp(250px, 62vh, 620px);
+  min-height: 180px;
+  max-height: 85dvh;
+  overflow: hidden;
+  resize: vertical;
   background: var(--bg-sunken);
+}
+.editor-pdf-card:fullscreen {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.editor-pdf-card:fullscreen .editor-pdf-header {
+  flex: none;
+  padding: 12px clamp(12px, 3vw, 32px);
+}
+.editor-pdf-card:fullscreen .editor-pdf-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+  resize: none;
+}
+.editor-pdf-card:fullscreen .editor-pdf-pages {
+  padding-inline: max(12px, calc((100% - 1050px) / 2));
+}
+.editor-pdf-tools .editor-pdf-fullscreen {
+  color: var(--accent);
+  font-size: 17px;
+}
+.editor-pdf-native {
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 .editor-pdf-pages,
 .editor-pdf-thumbnails {

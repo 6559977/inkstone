@@ -20,10 +20,12 @@ function control(symbol: string, label: string, action: () => void) {
   return button
 }
 
-async function renderPage(pdf: PDFDocumentProxy, number: number, resolution: number) {
+async function renderPage(pdf: PDFDocumentProxy, number: number, pixelWidth: number) {
   const page = await pdf.getPage(number)
   const natural = page.getViewport({ scale: 1 })
-  const viewport = page.getViewport({ scale: resolution / Math.max(natural.width, natural.height) })
+  const ratio = natural.height / natural.width
+  const width = Math.min(pixelWidth, 6144, 6144 / ratio, Math.sqrt(12_000_000 / ratio))
+  const viewport = page.getViewport({ scale: width / natural.width })
   const canvas = document.createElement('canvas')
   canvas.width = Math.ceil(viewport.width)
   canvas.height = Math.ceil(viewport.height)
@@ -33,40 +35,85 @@ async function renderPage(pdf: PDFDocumentProxy, number: number, resolution: num
   return canvas
 }
 
-function watchPages(pdf: PDFDocumentProxy, root: HTMLElement, slots: HTMLElement[], resolution: number) {
-  const handlers = slots.map((slot, index) => {
-    let visible = false
-    let rendering = false
-    return async (inView: boolean) => {
-      visible = inView
-      if (!visible) {
-        slot.replaceChildren()
-        return
+function watchPages(pdf: PDFDocumentProxy, root: HTMLElement, slots: HTMLElement[]) {
+  const visible = new Set<HTMLElement>()
+  const indices = new Map(slots.map((slot, index) => [slot, index]))
+  const rendering = new Set<HTMLElement>()
+  const requestedWidths = new WeakMap<HTMLElement, number>()
+  const getPixelWidth = (slot: HTMLElement) => Math.ceil(slot.clientWidth * Math.max(2, window.devicePixelRatio || 1))
+  let active = true
+
+  const render = async (slot: HTMLElement) => {
+    const width = getPixelWidth(slot)
+    if (!active || !visible.has(slot) || !width || rendering.has(slot) ||
+      requestedWidths.get(slot) === width) return
+    requestedWidths.set(slot, width)
+    rendering.add(slot)
+    try {
+      const canvas = await renderPage(pdf, indices.get(slot)! + 1, width)
+      if (active && visible.has(slot) && slot.isConnected) {
+        slot.style.aspectRatio = canvas.width + ' / ' + canvas.height
+        slot.replaceChildren(canvas)
       }
-      if (rendering || slot.firstChild) return
-      rendering = true
-      try {
-        const canvas = await renderPage(pdf, index + 1, resolution)
-        if (visible && slot.isConnected) {
-          slot.style.aspectRatio = canvas.width + ' / ' + canvas.height
-          slot.append(canvas)
-        }
-      } catch {
-        if (visible && slot.isConnected) slot.textContent = t('editor.pdf_preview_failed')
-      } finally {
-        rendering = false
+    } catch {
+      if (active && visible.has(slot) && slot.isConnected && !slot.firstChild) {
+        slot.textContent = t('editor.pdf_preview_failed')
       }
+    } finally {
+      rendering.delete(slot)
+      if (getPixelWidth(slot) !== width) void render(slot)
     }
+  }
+
+  const resize = new ResizeObserver((entries) => {
+    for (const entry of entries) void render(entry.target as HTMLElement)
   })
-  const indexBySlot = new Map(slots.map((slot, index) => [slot, index]))
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      const index = indexBySlot.get(entry.target as HTMLElement)
-      if (index !== undefined) void handlers[index]?.(entry.isIntersecting)
+      const slot = entry.target as HTMLElement
+      if (entry.isIntersecting) {
+        visible.add(slot)
+        resize.observe(slot)
+        void render(slot)
+      } else {
+        visible.delete(slot)
+        resize.unobserve(slot)
+        requestedWidths.delete(slot)
+        slot.replaceChildren()
+      }
     }
   }, { root, rootMargin: '180px 0px' })
   for (const slot of slots) observer.observe(slot)
-  return () => observer.disconnect()
+  return () => {
+    active = false
+    observer.disconnect()
+    resize.disconnect()
+  }
+}
+
+function addFullscreenControl(card: HTMLElement, tools: HTMLElement, onChange?: () => void) {
+  if (!document.fullscreenEnabled || typeof card.requestFullscreen !== 'function') return
+  const button = control('\u26F6', t('editor.pdf_fullscreen'), () => {
+    const transition = document.fullscreenElement === card ? document.exitFullscreen() : card.requestFullscreen()
+    void transition.catch(() => {})
+  })
+  button.classList.add('editor-pdf-fullscreen')
+  button.setAttribute('aria-pressed', 'false')
+  const update = () => {
+    const fullscreen = document.fullscreenElement === card
+    if (button.getAttribute('aria-pressed') === String(fullscreen)) return
+    const label = t(fullscreen ? 'editor.pdf_exit_fullscreen' : 'editor.pdf_fullscreen')
+    button.title = label
+    button.setAttribute('aria-label', label)
+    button.setAttribute('aria-pressed', String(fullscreen))
+    onChange?.()
+  }
+  tools.append(button)
+  document.addEventListener('fullscreenchange', update)
+  return () => {
+    document.removeEventListener('fullscreenchange', update)
+    button.remove()
+  }
 }
 
 function setupReader(pdf: PDFDocumentProxy, card: HTMLElement, tools: HTMLElement, status: HTMLElement, ratio: string, filename: string) {
@@ -114,10 +161,17 @@ function setupReader(pdf: PDFDocumentProxy, card: HTMLElement, tools: HTMLElemen
   const thumbnailButton = control('\u25A4', t('editor.pdf_thumbnails'), () => {
     rail.hidden = !rail.hidden
     thumbnailButton.setAttribute('aria-expanded', String(!rail.hidden))
-    if (!rail.hidden && !stopThumbnails) stopThumbnails = watchPages(pdf, rail, thumbnailSlots, 140)
+    if (!rail.hidden && !stopThumbnails) stopThumbnails = watchPages(pdf, rail, thumbnailSlots)
   })
   thumbnailButton.setAttribute('aria-expanded', 'false')
   tools.append(thumbnailButton, pageInput, total, control('\u2212', t('editor.pdf_zoom_out'), () => updateZoom(-25)), zoomLabel, control('+', t('editor.pdf_zoom_in'), () => updateZoom(25)))
+
+  let fullscreenFrame = 0
+  const disposeFullscreen = addFullscreenControl(card, tools, () => {
+    const page = currentPage
+    window.cancelAnimationFrame(fullscreenFrame)
+    fullscreenFrame = window.requestAnimationFrame(() => selectPage(page))
+  })
 
   for (let index = 0; index < pdf.numPages; index++) {
     const page = element('span', 'editor-pdf-page')
@@ -143,9 +197,15 @@ function setupReader(pdf: PDFDocumentProxy, card: HTMLElement, tools: HTMLElemen
       }
     })
   })
-  const stopPages = watchPages(pdf, pages, pageSlots, 1100)
+  const stopPages = watchPages(pdf, pages, pageSlots)
   status.remove()
-  return () => { stopPages(); stopThumbnails?.(); window.cancelAnimationFrame(frame) }
+  return () => {
+    stopPages()
+    stopThumbnails?.()
+    window.cancelAnimationFrame(frame)
+    window.cancelAnimationFrame(fullscreenFrame)
+    disposeFullscreen?.()
+  }
 }
 
 export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () => {}): () => void {
@@ -175,6 +235,7 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
     onResize()
 
     let cancelLoad: (() => void) | undefined
+    const useNative = link.hasAttribute('href') && navigator.pdfViewerEnabled
     const load = () => {
       message.textContent = t('common.loading')
       retry.disabled = true
@@ -206,6 +267,26 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
         if (!response.ok) throw new Error('Could not fetch PDF attachment')
         const data = await response.arrayBuffer()
         if (!active) return
+        if (useNative && response.headers.get('Content-Type')?.split(';')[0]?.trim() === 'application/pdf') {
+          const url = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }))
+          const frame = document.createElement('iframe')
+          frame.className = 'editor-pdf-native'
+          frame.title = filename
+          frame.src = url
+          const container = element('span', 'editor-pdf-body')
+          container.append(frame)
+          clearTimeout(timeout)
+          const disposeFullscreen = addFullscreenControl(card, tools)
+          card.append(container)
+          status.remove()
+          stopReader = () => {
+            container.remove()
+            disposeFullscreen?.()
+            URL.revokeObjectURL(url)
+          }
+          onResize()
+          return
+        }
         task = getDocument({ data, useWasm: false })
         const pdf = await task.promise
         const first = (await pdf.getPage(1)).getViewport({ scale: 1 })
