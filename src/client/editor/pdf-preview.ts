@@ -35,12 +35,12 @@ async function renderPage(pdf: PDFDocumentProxy, number: number, pixelWidth: num
   return canvas
 }
 
-function watchPages(pdf: PDFDocumentProxy, root: HTMLElement, slots: HTMLElement[]) {
+function watchPages(pdf: PDFDocumentProxy, root: HTMLElement, slots: HTMLElement[], minPixelRatio = 2) {
   const visible = new Set<HTMLElement>()
   const indices = new Map(slots.map((slot, index) => [slot, index]))
   const rendering = new Set<HTMLElement>()
   const requestedWidths = new WeakMap<HTMLElement, number>()
-  const getPixelWidth = (slot: HTMLElement) => Math.ceil(slot.clientWidth * Math.max(2, window.devicePixelRatio || 1))
+  const getPixelWidth = (slot: HTMLElement) => Math.ceil(slot.clientWidth * Math.max(minPixelRatio, window.devicePixelRatio || 1))
   let active = true
 
   const render = async (slot: HTMLElement) => {
@@ -51,7 +51,7 @@ function watchPages(pdf: PDFDocumentProxy, root: HTMLElement, slots: HTMLElement
     rendering.add(slot)
     try {
       const canvas = await renderPage(pdf, indices.get(slot)! + 1, width)
-      if (active && visible.has(slot) && slot.isConnected) {
+      if (active && visible.has(slot) && slot.isConnected && getPixelWidth(slot) === width) {
         slot.style.aspectRatio = canvas.width + ' / ' + canvas.height
         slot.replaceChildren(canvas)
       }
@@ -161,7 +161,13 @@ function setupReader(pdf: PDFDocumentProxy, card: HTMLElement, tools: HTMLElemen
   const thumbnailButton = control('\u25A4', t('editor.pdf_thumbnails'), () => {
     rail.hidden = !rail.hidden
     thumbnailButton.setAttribute('aria-expanded', String(!rail.hidden))
-    if (!rail.hidden && !stopThumbnails) stopThumbnails = watchPages(pdf, rail, thumbnailSlots)
+    if (rail.hidden) {
+      stopThumbnails?.()
+      stopThumbnails = undefined
+      thumbnailSlots.forEach((slot) => slot.replaceChildren())
+    } else {
+      stopThumbnails = watchPages(pdf, rail, thumbnailSlots, 1)
+    }
   })
   thumbnailButton.setAttribute('aria-expanded', 'false')
   tools.append(thumbnailButton, pageInput, total, control('\u2212', t('editor.pdf_zoom_out'), () => updateZoom(-25)), zoomLabel, control('+', t('editor.pdf_zoom_in'), () => updateZoom(25)))
@@ -265,10 +271,10 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
       void (async () => {
         const response = await fetch(href, { signal: controller.signal })
         if (!response.ok) throw new Error('Could not fetch PDF attachment')
-        const data = await response.arrayBuffer()
-        if (!active) return
         if (useNative && response.headers.get('Content-Type')?.split(';')[0]?.trim() === 'application/pdf') {
-          const url = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }))
+          const blob = await response.blob()
+          if (!active) return
+          const url = URL.createObjectURL(blob)
           const frame = document.createElement('iframe')
           frame.className = 'editor-pdf-native'
           frame.title = filename
@@ -287,6 +293,8 @@ export function mountPdfPreviews(host: HTMLElement, onResize: () => void = () =>
           onResize()
           return
         }
+        const data = await response.arrayBuffer()
+        if (!active) return
         task = getDocument({ data, useWasm: false })
         const pdf = await task.promise
         const first = (await pdf.getPage(1)).getViewport({ scale: 1 })
