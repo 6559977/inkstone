@@ -208,7 +208,9 @@ export function SharePage({ slug }: {
     }, [downloadDisabled]);
     const preventImageSave = downloadDisabled
         ? (event: React.SyntheticEvent) => {
-            if (event.target instanceof HTMLImageElement) event.preventDefault();
+            if (event.target instanceof Element && event.target.closest('img, canvas.editor-pdf-preview')) {
+                event.preventDefault();
+            }
         }
         : undefined;
     const stats = note ? countText(note.content) : null;

@@ -58,7 +58,7 @@
   line-height: 1.8;
   letter-spacing: 0;
 }
-.ink-share-prose[data-download-disabled] img {
+.ink-share-prose[data-download-disabled] :is(img, canvas.editor-pdf-preview) {
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
 }
